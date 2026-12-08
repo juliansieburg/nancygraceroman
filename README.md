@@ -413,6 +413,51 @@ Ergebnisdateien: `data/roman_lightcurves_car166_all_detectors.csv`,
 `data/roman_variable_candidates_car166_all_detectors.csv`,
 `data/roman_lightcurves_all_detectors_preview.png`.
 
+## Schritt 7: Dichtere Zeitabdeckung + Ensemble-Differenzphotometrie
+
+Letzter Versuch, die in Schritt 3/6 gefundene Visit-zu-Visit-
+Kalibrierungssystematik direkt anzugehen, statt nur zu dokumentieren,
+dass sie existiert: `scripts/06_dense_ensemble_lightcurves.py` samplet
+bis zu 75 Epochen pro Visit (statt 1-2 wie zuvor) und rechnet den
+gemeinsamen Visit-Offset per Ensemble-Differenzphotometrie heraus
+(`roman_mast.photometry.ensemble_detrend` -- jeder Stern wird auf seinen
+eigenen Median normiert, der Median ueber alle Sterne desselben Bildes
+liefert den Korrekturfaktor pro Epoche).
+
+**Datenverfuegbarkeit war der limitierende Faktor:** Von den geplanten
+150 Epochen pro Detektor (WFI01 und WFI02) scheiterten 74 bzw. alle 150
+mit 404-Fehlern bei MAST. **WFI02 lieferte dadurch ueberhaupt keine
+Daten** (keine einzige Epoche liess sich herunterladen, sodass nie
+Referenzsterne bestimmt werden konnten) -- WFI01 lieferte 76 von 150
+Epochen.
+
+**Ergebnis fuer WFI01 (76 Epochen, 2 Visits):** 12 Sterne hatten genug
+gueltige Punkte (>=5) fuer einen Test. Der hoechste gefundene Wert war
+`excess_sigma = 2.51` (roh) bzw. `1.23` (nach Ensemble-Korrektur) --
+jeweils fuer `star_id=4`, denselben Stern, der in Schritt 4 mit einem
+bekannten 240-Tage-LPV-Veraenderlichen in Verbindung gebracht wurde.
+Beides liegt deutlich unter der Signifikanzschwelle von 4.0. Die
+Ensemble-Korrektur hat die Streuung fuer die meisten Sterne weiter
+reduziert (fuer `star_id=4` von 3.64 % auf 1.81 % fractional RMS) --
+ein gutes Zeichen, dass die Methode tatsaechlich einen Teil des
+instrumentellen Rauschens entfernt, auch wenn kein Stern in die Naehe
+der Signifikanzschwelle kam. Fuer `star_id=4` ist das physikalisch
+plausibel: eine ~240-taegige Periode zeigt in einem 13-Tage-Fenster
+kaum messbare Aenderung.
+
+**Fazit: Auch mit deutlich dichterer Abtastung und expliziter
+Systematik-Korrektur kein Hinweis auf eine neue Variabilitaets-
+Entdeckung.** Die Visit-zu-Visit-Differenz fuer `star_id=4` war mit
+dieser Methode uebrigens auch kleiner (~4-5 %) als der dramatische
+37-%-Sprung, der in Schritt 6 bei `wfi02_8` beobachtet wurde -- ein
+Hinweis, dass die Staerke dieser Systematik von Stern zu Stern/Detektor
+zu Detektor variiert und nicht pauschal auftritt.
+
+Ergebnisdateien: `data/roman_lightcurves_car166_dense.csv` (roh),
+`data/roman_lightcurves_car166_dense_detrended.csv` (nach Ensemble-
+Korrektur), `data/roman_variable_candidates_car166_dense_raw.csv` und
+`..._detrended.csv` (beide leer -- keine Kandidaten ueber der Schwelle).
+
 ## Technischer Hintergrund: Datenformat
 
 Roman liefert seine Daten im **ASDF**-Format (Advanced Scientific Data

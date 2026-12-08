@@ -4,3 +4,5 @@ asdf>=3.0
 roman_datamodels>=0.18
 numpy
 matplotlib
+pandas
+photutils>=3.1

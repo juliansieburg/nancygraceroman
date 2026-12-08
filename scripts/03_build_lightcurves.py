@@ -92,14 +92,15 @@ def main() -> None:
         try:
             dm = open_roman_asdf(local_path)
             data = np.asarray(dm.data, dtype=float)
+            dq = np.asarray(dm.dq)
             wcs = dm.meta.wcs
 
             if reference_stars is None:
-                reference_stars = detect_reference_stars(data, wcs, n_stars=N_REFERENCE_STARS)
-                print(f"  -> {len(reference_stars)} Referenzsterne im ersten Bild gefunden.")
+                reference_stars = detect_reference_stars(data, wcs, dq=dq, n_stars=N_REFERENCE_STARS)
+                print(f"  -> {len(reference_stars)} nicht gesaettigte Referenzsterne im ersten Bild gefunden.")
 
             for star in reference_stars:
-                meas = aperture_flux_at_radec(data, wcs, star.ra, star.dec)
+                meas = aperture_flux_at_radec(data, wcs, star.ra, star.dec, dq=dq)
                 records.append(
                     {
                         "star_id": star.star_id,
@@ -115,8 +116,10 @@ def main() -> None:
                 os.remove(local_path)
 
     lc_table = Table(rows=records)
+    n_bad = int(np.sum(lc_table["bad_pixels"]))
     lc_table.write(LIGHTCURVE_CSV, format="ascii.csv", overwrite=True)
-    print(f"\nLichtkurven-Tabelle gespeichert unter {LIGHTCURVE_CSV} ({len(lc_table)} Messungen)")
+    print(f"\nLichtkurven-Tabelle gespeichert unter {LIGHTCURVE_CSV} ({len(lc_table)} Messungen, "
+          f"davon {n_bad} wegen SATURATED/DO_NOT_USE-Pixeln als NaN markiert)")
 
     variable_table = flag_variable_stars(lc_table)
     variable_table.write(VARIABLE_CSV, format="ascii.csv", overwrite=True)
@@ -146,6 +149,7 @@ def plot_light_curves(lc_table: Table, variable_table: Table) -> None:
 
     for ax, star_id in zip(axes, top_ids):
         sub = lc_table[lc_table["star_id"] == star_id]
+        sub = sub[np.isfinite(sub["flux"])]
         sub = sub[np.argsort(sub["mjd"])]
         excess = variable_table[variable_table["star_id"] == star_id]["excess_sigma"][0]
         ax.errorbar(

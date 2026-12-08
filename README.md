@@ -36,18 +36,31 @@ pip install -r requirements.txt
 ```
 
 Kein MAST-Account und kein API-Key notwendig fuer die **Suche** nach
-oeffentlichen Roman-Beobachtungen (Schritt 1). Fuer den **Download** von
-Datenprodukten (Schritt 2) gibt es aktuell eine wichtige Einschraenkung --
-siehe Abschnitt "Bekannte Einschraenkung" unten.
+oeffentlichen Roman-Beobachtungen (Schritt 1).
+
+Fuer den **Download** einzelner Datenprodukte (Schritt 2) verlangt MAST
+einen kostenlosen, persoenlichen API-Token (Erzeugung unter
+https://auth.mast.stsci.edu/token, keine Kosten). Der Token wird nicht
+im Code oder in Umgebungsvariablen hinterlegt, sondern als
+**Network Secret** fuer den Host `mast.stsci.edu` (Header `Authorization`,
+Wert `Token <dein-token>`) in den Umgebungseinstellungen eingetragen --
+der Netzwerk-Proxy fuegt den Header dann automatisch bei jeder Anfrage an
+`mast.stsci.edu` ein. Ohne Token funktioniert nur die Suche (Schritt 1),
+nicht der Download.
 
 ### Netzwerkzugriff
 
 Diese Pipeline braucht Zugriff auf:
 
 * `mast.stsci.edu` -- MAST-Suche und -Download-API (astroquery.mast)
+* `auth.mast.stsci.edu` -- MAST-Token-Verwaltung
 * `roman-docs.stsci.edu` -- Roman-Dokumentation (nur fuer Recherche, nicht fuer den Code noetig)
 * `archive.stsci.edu` -- von MAST fuer manche Umleitungen genutzt
-* `*.amazonaws.com` (S3) -- oeffentlicher MAST-Datenbucket `stpubdata`
+* `roman-hlpp-arch-stor-l0-ops.s3.us-east-1.amazonaws.com` bis `...-l5-ops...`
+  und `roman-hlpp-arch-stor-reference-files-ops.s3.us-east-1.amazonaws.com`
+  -- die eigentlichen Roman-Datenprodukte liegen hier; MAST liefert fuer
+  jeden Download eine kurzlebige, signierte Umleitung auf einen dieser
+  Buckets.
 
 In einer Claude-Code-Cloud-Umgebung muessen diese Hosts im Netzwerk-Allowlist
 der Umgebung freigegeben sein (Settings -> Environments).
@@ -96,31 +109,19 @@ Das Skript:
    (1.-99.-Perzentil-Stretch statt einfachem Min/Max, da WFI-Bilder einzelne
    sehr helle Pixel durch kosmische Strahlung enthalten koennen).
 
-### Bekannte Einschraenkung (Stand 8.12.2026, Tag der Veroeffentlichung)
+### Hinweis zur Verfuegbarkeit (Stand 8.12.2026, Tag der Veroeffentlichung)
 
-Die **Suche** nach Roman-Metadaten funktioniert komplett frei und ohne
-Account. Der **tatsaechliche Datei-Download** einzelner Roman-Produkte ist
-aktuell blockiert:
-
-* Der klassische MAST-Download (`Observations.download_products`) liefert
-  fuer Roman-Produkte einen `400 Bad Request` -- die Mission scheint im
-  aelteren Download-Gateway noch nicht hinterlegt zu sein.
-* Der neue, Roman-spezifische Dienst (`astroquery.mast.MastMissions`)
-  verlangt fuer *jeden* Aufruf eine Authentifizierung, auch fuer oeffentliche
-  Daten (`"Only authorized users can make retrieve product API call"`),
-  obwohl die MAST-Dokumentation oeffentliche Daten als frei herunterladbar
-  beschreibt.
-* Der oeffentliche S3-Bucket `stpubdata/roman/` enthaelt bisher nur
-  Kalibrationsdaten (`crds/`) und die Research-Nexus-Umgebung (`nexus/`),
-  aber noch keine Wissenschaftsdaten-Produkte.
-
-Das ist sehr wahrscheinlich ein Rollout-Thema am Tag der Veroeffentlichung
-und duerfte sich in den kommenden Tagen/Wochen von MAST-Seite aus klaeren.
-`roman_mast/download.py` ist so geschrieben, dass es den Download versucht
-und bei einem Fehlschlag eine klare `RomanDownloadBlocked`-Fehlermeldung mit
-Hintergrund wirft, statt stillschweigend zu scheitern. Sobald MAST den
-Zugriff freischaltet (oder ein kostenloser, persoenlicher MAST-API-Token
-verwendet wird), sollte derselbe Code ohne Aenderungen funktionieren.
+Am Tag der oeffentlichen Freigabe (8.12.2026, vormittags) lieferte die
+Roman-Download-API von MAST zunaechst durchgehend `401 Unauthorized`
+("Only authorized users can make retrieve product API call") --
+unabhaengig vom verwendeten Token, waehrend derselbe Mechanismus fuer
+HST einwandfrei funktionierte. Das war ein kurzzeitiger Rollout-Bug auf
+MAST-Seite: Am selben Tag, wenige Stunden spaeter, funktionierte der
+Download problemlos (inkl. korrekter Weiterleitung auf die signierten
+S3-URLs). `roman_mast/download.py` wirft bei einem erneuten Fehlschlag
+eine klare `RomanDownloadBlocked`-Fehlermeldung statt stillschweigend zu
+scheitern -- sollte das Problem wieder auftreten, einfach spaeter erneut
+versuchen.
 
 ## Was wurde gefunden
 
@@ -148,9 +149,26 @@ erfassen):
   bekannt ist.
 
 Diese Programme sind in `data/roman_public_bulge_timedomain_observations.csv`
-zusammengefasst. Sobald der Datei-Download funktioniert, waeren sie der
-naheliegende Ausgangspunkt, um z.B. Lichtkurven aus mehreren Level-2-Bildern
-(`_cal.asdf`) desselben Feldes zu bauen.
+zusammengefasst und der naheliegende Ausgangspunkt, um z.B. Lichtkurven aus
+mehreren Level-2-Bildern (`_cal.asdf`) desselben Feldes zu bauen.
+
+### Beispielausgabe von Schritt 2
+
+Metadaten eines mit `scripts/02_download_and_visualize.py` heruntergeladenen
+Level-2-Bildes (Detektor WFI11, Programm "CAR-916.4: Kepler mega tile"):
+
+```
+exposure_start : 2026-10-09T16:09:35.305
+exposure_end   : 2026-10-09T16:10:06.930
+optical_element: F146
+detector       : WFI11
+target_ra      : 288.9496...
+target_dec     : 42.2728...
+program        : 1087
+```
+
+Das erzeugte Vorschaubild (`data/roman_preview.png`) zeigt ein 4088x4088-Pixel-
+Sternfeld mit deutlich sichtbaren Beugungsspitzen an hellen Sternen.
 
 ## Technischer Hintergrund: Datenformat
 

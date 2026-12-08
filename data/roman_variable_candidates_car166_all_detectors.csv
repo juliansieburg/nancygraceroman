@@ -1,0 +1,2 @@
+star_id,n_points,n_points_total,median_flux,mad_std,expected_noise,excess_sigma,fractional_rms
+wfi02_8,6,20,6280.359355996333,693.4727575090994,79.24871832399772,8.750586409157172,0.11041927988515318

@@ -343,6 +343,68 @@ ehrlicher Ausgangspunkt, werden aber **nicht** von
 Apertur-Photometrie aus Schritt 3 bleibt die verlaesslichere Methode fuer
 diese Pipeline.
 
+## Schritt 6: Lichtkurven ueber alle 18 WFI-Detektoren
+
+Motivation: Mit nur WFI01 (20 Sterne) blieben nach der
+Saettigungs-Maskierung aus Schritt 3 nur 6 Sterne mit genug gueltigen
+Punkten fuer einen Signifikanztest -- zu wenig, um ernsthaft nach neuen
+Kandidaten zu suchen. Schritt 4 hatte bereits gezeigt, dass in jedem
+einzelnen Detektor-Footprint reichlich bekannte veraenderliche Sterne
+liegen -- es lohnt sich also, die gleiche, validierte Methode aus
+Schritt 3 (Apertur-Photometrie mit Saettigungsmaskierung) auf das ganze
+18-Detektor-Mosaik auszuweiten (`scripts/05_build_lightcurves_multidetector.py`).
+
+**Ergebnis des Laufs:**
+
+- 15 von 18 Detektoren lieferten Daten. WFI16, WFI17 und WFI18 scheiterten
+  komplett -- fuer **jede** ihrer 20 Epochen lieferte MAST einen
+  404-Fehler beim Herunterladen der `_cal.asdf`-Datei. Das betrifft
+  offenbar fehlende/nicht oeffentlich abgelegte Datenprodukte fuer diese
+  drei Detektoren in diesem Programm, nicht einen transienten
+  Netzwerkfehler (das Skript protokolliert das und faehrt mit den
+  uebrigen Detektoren fort, statt abzubrechen).
+- 6000 Einzelmessungen (15 Detektoren x 20 Sterne x 20 Epochen), davon
+  5196 (87 %) wegen SATURATED/DO_NOT_USE-Pixeln als NaN maskiert -- ein
+  noch hoeherer Anteil als bei WFI01 allein (79 %), das CAR-166-Feld ist
+  insgesamt sehr dicht und die automatische Referenzstern-Auswahl zieht
+  bevorzugt helle (und damit saettigungsgefaehrdete) Sterne.
+- **Ein** Kandidat ueberschritt die Signifikanzschwelle:
+  `wfi02_8` mit `excess_sigma = 8.75`, aber nur 6 von 20 gueltigen
+  Punkten.
+
+**Pruefung dieses einen Kandidaten (wichtig, bevor man von einem Fund
+spricht):** Die 6 gueltigen Punkte verteilen sich auf zwei getrennte
+Beobachtungs-Visits (MJD 61361.68-61361.92 und MJD 61373.99-61374.86,
+erkennbar auch an einem Sprung der Pixelposition von x~1610 auf x~242 --
+ein anderer Pointing/WCS-Loesung). Innerhalb jedes Visits ist der
+Fluss sehr stabil (2,5 % bzw. 4,0 % relative Streuung), zwischen den
+beiden Visits springt der mittlere Fluss aber um **37 %** (9671 vs.
+6046 DN/s). Das ist exakt das in Schritt 3 beschriebene
+Visit-zu-Visit-Systematik-Muster (vermutlich unterschiedliche
+Flatfield-/Hintergrundkalibrierung zwischen den Visits), nicht eine
+echte Helligkeitsaenderung des Sterns. Ein Abgleich mit dem
+Katalog aus Schritt 4 zeigt zudem kein bekanntes veraenderliches Objekt
+in der Naehe (naechster Eintrag >150" entfernt).
+
+**Fazit (ehrlich, nicht beschoenigt): Auch mit 18x mehr Sternen liefert
+diese Pipeline keinen glaubwuerdigen neuen Veraenderlichen-Kandidaten.**
+Der einzige statistisch auffaellige Fall ist mit hoher Wahrscheinlichkeit
+derselbe kalibrationsbedingte Visit-Offset, der schon in Schritt 3
+beobachtet wurde -- diesmal bei einem anderen Stern auf einem anderen
+Detektor, was die Systematik-Hypothese eher staerkt als schwaecht. Die
+13-Tage-Zeitbasis mit nur zwei effektiven Epochengruppen (zwei Visits)
+reicht fuer die in diesem Feld erwarteten Perioden (Tage bis Monate bei
+LPVs, Stunden bis Tage bei Bedeckungsveraenderlichen) ohnehin kaum aus,
+um echte Periodizitaet von Kalibrationsartefakten zu unterscheiden.
+Fuer eine echte Neuentdeckung braeuchte es: mehr Epochen pro Visit,
+eine visit-uebergreifende relative Kalibrierung (z.B. ueber die
+bekannten Sterne aus Schritt 4 als Referenz), und/oder eine laengere
+Zeitbasis.
+
+Ergebnisdateien: `data/roman_lightcurves_car166_all_detectors.csv`,
+`data/roman_variable_candidates_car166_all_detectors.csv`,
+`data/roman_lightcurves_all_detectors_preview.png`.
+
 ## Technischer Hintergrund: Datenformat
 
 Roman liefert seine Daten im **ASDF**-Format (Advanced Scientific Data

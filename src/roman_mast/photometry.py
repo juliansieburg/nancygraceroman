@@ -149,6 +149,19 @@ def aperture_flux_at_radec(
 
     x, y = wcs.invert(ra, dec)
 
+    if not (np.isfinite(x) and np.isfinite(y)):
+        # Die Himmelsposition liegt ausserhalb des WCS-Gueltigkeitsbereichs
+        # dieser Aufnahme (z.B. anderer Pointing/Dither-"Visit" als die
+        # Referenzaufnahme) -- kein Messwert, kein Fehler.
+        return {
+            "x": float("nan"),
+            "y": float("nan"),
+            "flux": float("nan"),
+            "background": float("nan"),
+            "n_pix": float("nan"),
+            "bad_pixels": True,
+        }
+
     aperture = CircularAperture((x, y), r=aperture_radius)
     annulus = CircularAnnulus((x, y), r_in=annulus_radii[0], r_out=annulus_radii[1])
 

@@ -1,47 +1,56 @@
-# Fotos des Nancy Grace Roman Space Telescope
+# Aufnahmen des Nancy Grace Roman Space Telescope
 
-Wichtig zur Einordnung: Dies sind **Fotos vom Teleskop selbst** (Bau, Start,
-Integration), keine Daten aus dem wissenschaftlichen MAST-Archiv, mit dem
-der Rest dieses Repos arbeitet. Die MAST-Daten (siehe `../data/`) sind
-Himmelsaufnahmen, die das Teleskop gemacht hat -- diese Fotos hier zeigen
-umgekehrt das Teleskop selbst, fotografiert von NASA-Fotografen bei Bau,
-Integration und Start.
+Wichtig zur Einordnung: Alles in diesem Ordner sind Aufnahmen, die das
+Teleskop **selbst** mit seinen eigenen Instrumenten gemacht hat --
+keine Fotos, die das Teleskop (als Hardware) zeigen. (Eine Bordkamera,
+die Roman selbst beim Entfalten im All fotografiert -- vergleichbar mit
+der "Selfie"-Kamera des James Webb Space Telescope -- gibt es laut
+oeffentlich verfuegbaren NASA-Quellen nicht; danach wurde ausfuehrlich
+recherchiert, siehe Projektverlauf.)
 
-## Quelle
+## Zwei Unterordner, zwei Quellen
 
-Alle Bilder stammen aus NASAs offizieller, oeffentlicher Bild-Bibliothek
-(NASA Image and Video Library, `images.nasa.gov`, API unter
-`images-api.nasa.gov`). Als Werke der US-Bundesregierung sind sie
-grundsaetzlich gemeinfrei (public domain) und duerfen frei genutzt werden;
-NASA bittet trotzdem um Namensnennung des Fotografen, siehe
-<https://www.nasa.gov/nasa-brand-center/images-and-media/>.
+### `nasa_pressebilder/` -- offizielle NASA/STScI-Release-Bilder
 
-Gesucht wurde nach "Nancy Grace Roman Space Telescope" (Bild-Suche, alle
-405 Treffer durchgesehen). Aussortiert wurden reine Personen-/Presse-Fotos
-ohne Teleskopbezug (z.B. einzelne Portraits, Pressekonferenzen,
-Verwaltungsbesuche) -- die verbleibenden 307 Fotos zeigen das Teleskop,
-seine Instrumente (u.a. den Koronografen) oder den Start- und
-Integrationsprozess.
+25 offiziell von NASA veroeffentlichte Bilder aus den drei "First Images"-
+Releases vom Dezember 2026 (Orionnebel, Galaxienhaufen Abell 3128,
+galaktisches Zentrum der Milchstrasse) plus ein echtes Kamerabild des
+Roman-Koronagrafen bei einem Bodentest ("digging the dark hole").
 
-## Inhalt
+Diese Bilder sind von NASA/STScI fuer die Oeffentlichkeit aufbereitet
+(Farbkompositierung, Kontraststreckung etc.), zeigen aber echte
+Instrumentendaten -- jedes Bild stammt aus den originalen Alt-Texten der
+NASA-Quellseiten explizit als "A Roman Space Telescope image of ..."
+gekennzeichnet. Quelle: `science.nasa.gov` (Artikeltext, drei Release-
+Artikel) und `assets.science.nasa.gov` (Bilddateien), sowie
+`images.nasa.gov` fuer das Koronagraf-Testbild. Siehe `index.csv` fuer
+Dateiname, Kategorie, Beschreibung und Quelllink pro Bild.
 
-- `index.csv`: Tabelle mit Dateiname, NASA-ID, Titel, Datum, Fotograf,
-  Original-Beschreibung und Link zur NASA-Detailseite fuer **jedes** der
-  307 Fotos -- fuer eine korrekte Zuordnung/Namensnennung einzelner Bilder.
-- 307 JPG-Dateien in mittlerer Aufloesung (NASA-Bildgroesse `medium`,
-  insgesamt ca. 33 MB).
+Hinweis zur Vollstaendigkeit: NASAs allgemeine Bild-Bibliothek
+(`images.nasa.gov`) katalogisiert diese Release-Bilder NICHT einzeln --
+dort fanden sich zur Suchanfrage "Nancy Grace Roman Space Telescope"
+nur Hardware-/Presskonferenz-Fotos (siehe fruehere Version dieses
+Ordners) und ein einziges echtes Kamerabild (PIA26279). Die eigentlichen
+"First Images" mussten ueber die Artikelseiten auf `science.nasa.gov`
+gefunden werden. Es ist moeglich, dass NASA einzelne weitere Bilder noch
+nicht oder an anderer Stelle veroeffentlicht hat.
 
-## Thematische Uebersicht (grobe Kategorien)
+### `eigene_vorschaubilder/` -- selbst gerenderte Rohdaten-Vorschauen
 
-- Start (SpaceX Falcon Heavy, Launch Complex 39A, 30. August 2026)
-- Transport und Integration (Payload Hazardous Servicing Facility,
-  Encapsulation, Vertical at LC 39A)
-- Instrumente (Roman-Koronagraph: Optical Bench, Fast Steering Mirror,
-  Focal Plane Mask, Tests)
-- Vorbereitung (Dress Rehearsal, Prelaunch-Aktivitaeten, Solar Array
-  Cleaning)
+PNG-Vorschaubilder, die dieses Projekt selbst direkt aus den
+wissenschaftlichen ASDF-Rohdaten im MAST-Archiv gerendert hat (Perzentil-
+Stretch, Graustufen -- siehe `src/roman_mast/visualize.py:save_preview_png`,
+Erzeugungsskript `scripts/07_render_own_previews.py`). Diese Bilder sind
+unbearbeitete Rohdaten, keine NASA-Pressebilder -- im Gegensatz zu
+`nasa_pressebilder/` ohne jede Farbkompositierung oder kuenstlerische
+Aufbereitung, dafuer aber direkt nachvollziehbar aus denselben MAST-Daten,
+mit denen auch der Rest dieses Repos arbeitet.
 
-Hinweis: Ein Teil der Fotos zeigt auch beteiligtes Personal (Ingenieure,
-Techniker) im Arbeitskontext mit dem Teleskop -- das ist bei
-Missions-Dokumentationsfotos ueblich und wurde nicht herausgefiltert,
-solange das Teleskop/die Mission im Mittelpunkt steht.
+Abgedeckt sind alle vier oeffentlichen Roman-Programme aus
+`data/roman_public_bulge_timedomain_observations.csv`:
+- CAR 166 (Crowded Field Time Series, unser Hauptfeld): alle 18 Detektoren
+- CAR-910 (Early GBTDS observations), CAR-912 (zweites Crowded Field),
+  CAR-167 (Crowded Field Guiding): je 4 Detektoren zur Abwechslung
+
+Jeweils die erste verfuegbare Epoche pro Detektor. `index.csv` listet
+Dateiname, Programm, Detektor, Beobachtungs-ID, MJD und Zielkoordinaten.

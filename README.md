@@ -12,10 +12,13 @@ Gedacht als Startpunkt, der spaeter leicht um die Roman-Durchmusterungen ab
 dem 1. Januar 2027 (insb. den **Galactic Bulge Time Domain Survey**, GBTDS)
 erweitert werden kann.
 
-Im Ordner [`fotos_teleskop/`](fotos_teleskop/) liegen 307 oeffentliche
-NASA-Fotos **vom Teleskop selbst** (Bau, Integration, Start) -- zur
-Unterscheidung von den wissenschaftlichen MAST-Daten, mit denen der Rest
-dieses Repos arbeitet (Himmelsaufnahmen, die das Teleskop *gemacht* hat).
+Im Ordner [`fotos_teleskop/`](fotos_teleskop/) liegen Aufnahmen, die das
+Teleskop **selbst mit seinen Instrumenten gemacht hat** -- echte
+NASA/STScI-Release-Bilder (Orionnebel, Abell 3128, galaktisches Zentrum)
+sowie eigene, direkt aus den MAST-Rohdaten gerenderte Vorschaubilder.
+(Fotos *vom* Teleskop als Hardware -- Bau, Start, Integration -- gehoeren
+nicht hierher; eine Bordkamera, die Roman selbst im All zeigt, existiert
+laut Recherche nicht.)
 
 ## Ueberblick
 

@@ -384,7 +384,49 @@ def light_curves_to_table(records: list[dict]) -> Table:
     return Table(rows=records, names=list(records[0].keys())) if records else Table()
 
 
-def flag_variable_stars(lc_table: Table, *, min_points: int = 5, sigma_threshold: float = 4.0) -> Table:
+def ensemble_detrend(lc_table: Table, *, min_stars_per_epoch: int = 3) -> Table:
+    """Entfernt einen gemeinsamen (multiplikativen) Trend pro Epoche, der alle
+    Sterne desselben Bildes gleich betrifft -- z.B. die in README Schritt 3/6
+    beschriebene Visit-zu-Visit-Kalibrierungssystematik.
+
+    Fuer jeden Stern wird der Fluss zuerst auf seinen eigenen Median
+    normiert (`normalized_flux`); der Median dieser normierten Fluesse ueber
+    alle Sterne desselben Bildes zur selben Epoche ist der
+    `epoch_correction`-Faktor. `flux_detrended = flux / epoch_correction`
+    behaelt die urspruengliche Flussskala, aber ohne den gemeinsamen Trend.
+
+    Annahme: Die meisten Sterne im Ensemble sind NICHT variabel, sodass der
+    Median der normierten Fluesse den instrumentellen/kalibrierungsbedingten
+    Anteil robust schaetzt statt durch einzelne echte Variable verzerrt zu
+    werden. Epochen mit weniger als `min_stars_per_epoch` gueltigen Messungen
+    bekommen keinen Korrekturfaktor (NaN) statt einer unzuverlaessigen
+    Schaetzung aus zu wenigen Sternen.
+    """
+    import pandas as pd
+
+    df = lc_table.to_pandas()
+    group_star = ["detector", "star_id"] if "detector" in df.columns else ["star_id"]
+    group_epoch = ["detector", "mjd"] if "detector" in df.columns else ["mjd"]
+
+    star_median = df.groupby(group_star)["flux"].median().rename("star_median_flux")
+    df = df.merge(star_median, on=group_star, how="left")
+    df["normalized_flux"] = df["flux"] / df["star_median_flux"]
+
+    valid = df[df["normalized_flux"].notna() & (df["star_median_flux"] > 0)]
+    stats = valid.groupby(group_epoch)["normalized_flux"].agg(
+        epoch_correction="median", n_stars_for_epoch="count"
+    )
+    stats.loc[stats["n_stars_for_epoch"] < min_stars_per_epoch, "epoch_correction"] = np.nan
+
+    df = df.merge(stats[["epoch_correction", "n_stars_for_epoch"]], on=group_epoch, how="left")
+    df["flux_detrended"] = df["flux"] / df["epoch_correction"]
+    df = df.drop(columns=["normalized_flux", "star_median_flux"])
+    return Table.from_pandas(df)
+
+
+def flag_variable_stars(
+    lc_table: Table, *, min_points: int = 5, sigma_threshold: float = 4.0, flux_col: str = "flux"
+) -> Table:
     """Markiert Sterne, deren Helligkeitsstreuung signifikant ueber dem Messrauschen liegt.
 
     Fuer jeden Stern (gruppiert nach star_id) wird die robuste Streuung
@@ -402,7 +444,7 @@ def flag_variable_stars(lc_table: Table, *, min_points: int = 5, sigma_threshold
     results = []
     for star_id in sorted(set(lc_table["star_id"])):
         sub = lc_table[lc_table["star_id"] == star_id]
-        flux = np.asarray(sub["flux"], dtype=float)
+        flux = np.asarray(sub[flux_col], dtype=float)
         flux = flux[np.isfinite(flux)]
         if len(flux) < min_points:
             continue

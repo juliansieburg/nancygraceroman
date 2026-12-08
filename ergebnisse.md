@@ -1,0 +1,146 @@
+# Ergebnisse der Forschung
+
+Zusammenfassung aller bisherigen Untersuchungen in diesem Projekt, in
+chronologischer Reihenfolge. Fuer Details, Code und exakte Zahlen siehe
+die jeweiligen README-Abschnitte und Skripte -- hier steht nur, **was
+am Ende tatsaechlich herauskam**, ehrlich und ohne Beschoenigung.
+
+**Kurzfassung:** Trotz systematischer Suche ueber mehrere Felder,
+Methoden und Zeitskalen wurde **kein neuer, glaubwuerdiger
+veraenderlicher Stern entdeckt**. Alle auffaelligen Signale liessen
+sich auf bekannte Mess-Artefakte (Saettigung, Visit-zu-Visit-
+Kalibrierung) zurueckfuehren. Das ist ein ehrlicher Nullbefund, kein
+Fehlschlag der Methode -- die Pipeline funktioniert nachweislich
+korrekt (sie erkennt einen bekannten 240-Tage-Veraenderlichen konsistent
+als *nicht* variabel innerhalb einer zu kurzen Basislinie) und die
+Grenzen jedes Ansatzes sind dokumentiert.
+
+## 1. Erste Lichtkurven auf CAR 166 (WFI01, 20 Epochen, 13 Tage)
+
+- **Erster Versuch zeigte ein Mess-Artefakt, keine echte Variabilitaet:**
+  Alle 20 Referenzsterne erschienen als "hoch variabel", weil gesaettigte
+  Pixel in manchen Epochen stillschweigend aus der Apertursumme fielen.
+  Nach Korrektur (Saettigungsmaskierung als NaN statt falscher Zahl)
+  blieben nur 6 von 20 Sternen mit genug gueltigen Punkten.
+- **Ergebnis:** Keiner dieser 6 Sterne zeigt signifikante Variabilitaet
+  (`excess_sigma` 0.11-0.98, Schwelle 4.0). Ein kleiner (~3-5 %)
+  Helligkeitsunterschied zwischen den zwei Visits betraf alle 6 Sterne
+  gleichgerichtet -- ein Kalibrierungs-/Hintergrundeffekt, keine
+  Sternvariabilitaet.
+
+## 2. Abgleich mit bekannten veraenderlichen Sternen (Cross-Match)
+
+- Alle 18 WFI-Detektoren des CAR-166-Mosaiks liegen in einem dicht mit
+  bekannten LMC-Veraenderlichen besetzten Gebiet (3699 Katalogeintraege
+  aus MACHO/EROS-2: 34-61 Variable, 49-199 periodische Variable, 2-13
+  Bedeckungsveraenderliche, 6-15 RR-Lyrae pro Detektor).
+- **Ein Treffer:** Der eigene Referenzstern `star_id=4` (WFI01) liegt
+  2.6" von einem bekannten langperiodischen Veraenderlichen
+  (EROS `lm0012m22954` / OGLE-LMC-LPV-47118, Semi-Regular-Variable,
+  Periode 240.3 Tage) -- plausibel, aber nicht zweifelsfrei bewiesen.
+  Passt konsistent dazu, dass dieser Stern in der eigenen 13-Tage-Messung
+  *keine* Variabilitaet zeigt (240 Tage Periode >> 13 Tage Basislinie).
+
+## 3. PSF-Photometrie (Experiment -- gescheitert)
+
+- Versuch, die 79 % durch Saettigung verworfenen Messungen per
+  PSF-Fitting statt Apertur-Photometrie zu retten.
+- **Nicht erfolgreich:** Flussamplituden schwankten unphysikalisch
+  (Faktoren -17 bis +50 zwischen Epochen nur 5h auseinander), auch bei
+  unproblematischen, nicht gesaettigten Sternen. Vermutliche Ursache:
+  zu grobes ePSF-Modell und/oder extreme Felddichte (~50.000 Quellen
+  pro Detektor). Code bleibt dokumentiert im Repo, wird aber nicht
+  produktiv genutzt -- Apertur-Photometrie bleibt die verlaesslichere
+  Methode.
+
+## 4. Lichtkurven ueber alle 18 Detektoren
+
+- 15 von 18 Detektoren lieferten Daten (WFI16/17/18: 100 % 404-Fehler
+  bei MAST, nicht mit der Pipeline zu beheben).
+- 6000 Messungen, 87 % durch Saettigung als NaN markiert.
+- **Ein Kandidat** (`wfi02_8`, `excess_sigma=8.75`) ueberschritt die
+  Schwelle -- aber bei Pruefung: Fluss ist *innerhalb* jedes der zwei
+  Visits stabil (2.5-4.0 % Streuung), springt nur *zwischen* den Visits
+  um 37 %. Exakt das Kalibrierungsmuster aus Schritt 1, kein bekanntes
+  Objekt in der Naehe (>150"). **Kein echter Fund.**
+
+## 5. Dichtere Zeitabdeckung + Ensemble-Differenzphotometrie
+
+- Versuch, die Visit-zu-Visit-Systematik direkt herauszurechnen statt
+  nur zu dokumentieren: bis zu 75 Epochen pro Visit (statt 1-2),
+  Ensemble-Detrending (jeder Stern normiert auf eigenen Median, Median
+  ueber alle Sterne = Korrekturfaktor pro Epoche).
+- **WFI02 lieferte dabei komplett keine Daten** (alle 150 Epochen
+  404-Fehler) -- ein weiteres Beispiel fuer MAST-Datenluecken, die sich
+  nicht vorhersagen lassen.
+- WFI01 (76 von 150 Epochen): hoechster Wert `excess_sigma=2.51` (roh)
+  bzw. `1.23` (nach Detrending), beide unter der Schwelle -- wieder
+  `star_id=4`, der bekannte 240-Tage-Veraenderliche.
+- **Die Methode funktioniert nachweislich:** Ensemble-Detrending
+  reduzierte die Streuung von `star_id=4` von 3.64 % auf 1.81 %
+  fractional RMS, ohne neue falsch-positive Kandidaten zu erzeugen.
+  Trotzdem **kein neuer Fund** -- die 13-Tage-Basislinie bleibt zu kurz
+  fuer die hier erwarteten Perioden (Monate bei LPVs).
+
+## 6. Fotos vom Teleskop (`fotos_teleskop/`)
+
+Nebenrecherche: Gibt es Aufnahmen, die Roman selbst mit seinen
+Instrumenten gemacht hat? Nach mehreren Praezisierungsrunden (hardware-
+Fotos vs. Instrumentendaten; Bordkamera vs. wissenschaftliche Aufnahmen)
+zwei Antworten:
+
+- **Keine Bordkamera:** Anders als beim James Webb Space Telescope gibt
+  es laut oeffentlicher NASA-Recherche keine Kamera, die Roman selbst
+  (z.B. beim Entfalten) im All zeigt -- alle gefundenen "Kamera"-Aufnahmen
+  von Entfaltungstests waren Boden-/Clean-Room-Tests, echte
+  Inflight-Entfaltungen wurden nur per Telemetrie bestaetigt.
+- **Echte Instrumentenbilder gibt es, in zwei Unterordnern:**
+  - `nasa_pressebilder/`: 25 offizielle NASA/STScI-Release-Bilder
+    (Orionnebel, Abell 3128, galaktisches Zentrum, Dezember 2026) plus
+    ein Koronagraf-Testbild -- alle als "A Roman Space Telescope image
+    of ..." gekennzeichnet.
+  - `eigene_vorschaubilder/`: 21 selbst aus MAST-Rohdaten gerenderte
+    Vorschaubilder (alle 18 CAR-166-Detektoren, 3 von 4 CAR-910-
+    Detektoren). CAR-912 und CAR-167 waren fuer **jeden** getesteten
+    Detektor und jede von bis zu 6 Kandidaten-Epochen komplett
+    unzugaenglich (durchgaengig 404 bei MAST).
+
+## 7. CAR-910 (Early GBTDS observations) -- Struktur geklaert, Suche laeuft
+
+Im Rahmen der fortgesetzten Suche nach Auffaelligkeiten wurde das
+bisher unerforschte Feld CAR-910 (galaktische Bulge, Pilotbeobachtungen
+fuer den spaeteren Microlensing-Survey GBTDS) untersucht.
+
+- **Wichtige Struktur-Erkenntnis:** Die 504 Epochen von WFI01 verteilen
+  sich exakt auf 6 Filter (F062, F184, F213, F106, F129, F158) mit je
+  84 Epochen -- aber **jeder Filter kommt nur einmal vor**, nicht
+  wiederholt. Die 6 Blocks gruppieren sich zu zwei "Farb-Visits": F062/
+  F184/F213 zu Beginn (Tag 0, ~7.3h), F106/F129/F158 am Ende (Tag ~4.5,
+  ~7.3h). CAR-910 ist damit **kein Monitoring-Programm wie CAR 166**,
+  sondern eine zweimalige Farbcharakterisierung -- fuer eine
+  filterbasierte Lichtkurve ueber die volle Basislinie ungeeignet.
+- **Neuer Analyseansatz:** Innerhalb eines einzelnen Filterblocks gibt
+  es 84 Epochen auf nur ~2.4 Stunden (~1.7 min Kadenz) -- eine deutlich
+  kuerzere Zeitskala als bisher untersucht (gut geeignet fuer schnelle
+  Transienten wie kurzperiodische Bedeckungsveraenderliche oder Flares).
+  Eine entsprechende Suche (`scripts/08_car910_short_timescale.py`,
+  Filter F158, Detektoren WFI01/WFI05/WFI10) laeuft zum Zeitpunkt dieser
+  Zusammenfassung noch -- Ergebnisse folgen in einer Aktualisierung
+  dieser Datei bzw. im README.
+
+## Gesamtfazit
+
+Die Pipeline ist auf allen getesteten Feldern, Detektoren und
+Zeitskalen **methodisch sauber, aber ohne neue Entdeckung** geblieben.
+Das liegt plausibel an drei Faktoren, die sich durch alle Schritte
+ziehen: (1) MAST stellt zum jetzigen fruehen Zeitpunkt nur
+Commissioning-Daten bereit, keine echten GBTDS-Durchmusterungsdaten
+(die erst ab 1. Januar 2027 beginnen); (2) die verfuegbaren Basislinien
+(13 Tage, zwei Visits) sind fuer die in diesen Feldern erwarteten
+Perioden (Monate bei LPVs) strukturell zu kurz; (3) wiederkehrende
+MAST-404-Luecken (teils ganze Detektoren, teils einzelne Programme)
+schraenken die effektive Stichprobe weiter ein. Jeder dieser Punkte ist
+dokumentiert, nicht verschleiert -- die naechste sinnvolle
+Ausbaustufe waere entweder eine laengere, echte GBTDS-Basislinie
+(ab 2027) oder eine gezielte Suche nach kurzperiodischen Signalen
+innerhalb einzelner Visits (siehe Punkt 7, in Arbeit).

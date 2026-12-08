@@ -247,6 +247,57 @@ Faint-End-Stichprobe, die nicht von Saettigung betroffen ist. Ergebnisse:
 `data/roman_lightcurves_preview.png` (Lichtkurven der 6 am besten
 vermessenen Sterne).
 
+## Schritt 4: Abgleich mit bekannten veraenderlichen Sternen (Cross-Match)
+
+```bash
+python scripts/04_crossmatch_variables.py
+```
+
+Bevor man nach neuen Kandidaten sucht, lohnt sich ein Abgleich mit
+bereits bekannten veraenderlichen Sternen im selben Feld -- das zeigt,
+was eine eigene Suche ueberhaupt erwarten kann, und erlaubt eine
+Validierung der eigenen Photometrie an bekannten Objekten statt nur
+unbekannte "Kandidaten" zu melden.
+
+**Hinweis:** CDS/VizieR in Strassburg (`vizier.cds.unistra.fr`) hatte am
+8.12.2026 einen Sicherheitsvorfall und war nicht erreichbar -- das
+Skript nutzt daher den Harvard-Mirror (`vizier.cfa.harvard.edu`),
+konfiguriert ueber `~/.config/astropy/astroquery.cfg`.
+
+Das Skript fragt fuer jeden der 18 WFI-Detektoren im CAR-166-Mosaik
+(Umkreis 4.5 Bogenminuten um das jeweilige Feldzentrum) folgende
+Kataloge ab: MACHO LMC Variables (II/247), EROS-2 LMC periodische
+Variable (J/A+A/566/A43), MACHO Bedeckungsveraenderliche
+(J/ApJ/663/249) und MACHO RR-Lyrae (J/ApJ/598/597, J/ApJ/542/257).
+
+### Ergebnis
+
+**Alle 18 Detektoren** enthalten reichlich bekannte veraenderliche
+Sterne (ca. 34-61 MACHO-Variable, 49-199 EROS-2-periodische Variable,
+2-13 Bedeckungsveraenderliche und 6-15 RR-Lyrae-Sterne pro Detektor,
+insgesamt 3699 Eintraege, gespeichert in
+`data/car166_known_variables.csv`) -- das CAR-166-Feld ist tatsaechlich
+ein dicht mit bekannten Variablen besetztes LMC-Gebiet, wie erwartet.
+
+Ein Abgleich der 20 eigenen Referenzsterne aus Schritt 3 (Detektor
+WFI01) mit diesen bekannten Objekten (`data/car166_own_star_crossmatch.csv`)
+ergab einen Treffer: **`star_id=4` liegt nur 2.6 Bogensekunden von einem
+bekannten EROS-2-Objekt entfernt** (EROS-ID `lm0012m22954`, OGLE-Kreuz-ID
+`OGLE-LMC-LPV-47118`) -- einem **langperiodischen Veraenderlichen**
+(Semi-Regular Variable, sauerstoffreicher AGB-Stern, Periode **240.3
+Tage**). Die 2.6" Separation liegt an der Grenze typischer
+EROS-Astrometrieunsicherheiten in diesem dichten Feld -- ein plausibler,
+aber kein zweifelsfrei bewiesener Match.
+
+Das passt konsistent zu unserem eigenen Nullbefund aus Schritt 3: Bei
+240 Tagen Periode ist ueber unsere 13-taegige Basislinie (2 Visits)
+praktisch keine messbare Helligkeitsaenderung zu erwarten -- `star_id=4`
+zeigte in der eigenen Messung entsprechend auch keine signifikante
+Variabilitaet (`excess_sigma=0.31`). Das ist kein Widerspruch, sondern
+eine sinnvolle Konsistenzpruefung: Unsere Pipeline unterdrueckt korrekt
+falsch-positive Variabilitaet, erkennt aber erwartungsgemaess auch keine
+Variabilitaet, deren Periode weit ueber der eigenen Beobachtungsdauer liegt.
+
 ## Technischer Hintergrund: Datenformat
 
 Roman liefert seine Daten im **ASDF**-Format (Advanced Scientific Data

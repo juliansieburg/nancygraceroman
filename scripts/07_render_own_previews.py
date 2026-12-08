@@ -42,14 +42,15 @@ PROGRAMS = {
 }
 
 
-def select_first_epoch_per_detector(obs_title: str, n_detectors: int) -> pd.DataFrame:
+def candidate_epochs_per_detector(obs_title: str, n_detectors: int, n_candidates: int = 6) -> dict:
+    """Mehrere Kandidaten-Epochen pro Detektor statt nur der ersten --
+    manche Produkte fehlen bei MAST (404), siehe README/Logs."""
     df = pd.read_csv(CATALOG_CSV)
     sub = df[df["obs_title"] == obs_title].copy()
     sub["detector"] = sub["obs_id"].str.extract(r"_(wfi\d+)_")
     sub = sub.sort_values("t_min")
     detectors = sorted(sub["detector"].dropna().unique())[:n_detectors]
-    rows = [sub[sub["detector"] == d].iloc[0] for d in detectors]
-    return pd.DataFrame(rows)
+    return {d: sub[sub["detector"] == d].head(n_candidates) for d in detectors}
 
 
 def download_cal_file(obs_id: str) -> Path:
@@ -63,47 +64,55 @@ def download_cal_file(obs_id: str) -> Path:
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    index_rows = []
+    index_csv = OUT_DIR / "index.csv"
+    index_rows = pd.read_csv(index_csv).to_dict("records") if index_csv.exists() else []
+    already_done = {(r["programm"], r["detector"]) for r in index_rows}
 
     for obs_title, n_detectors in PROGRAMS.items():
-        epochs = select_first_epoch_per_detector(obs_title, n_detectors)
+        candidates = candidate_epochs_per_detector(obs_title, n_detectors)
         program_slug = obs_title.split(":")[0].strip().replace(" ", "_").lower()
-        print(f"\n=== {obs_title}: {len(epochs)} Detektoren ===")
+        print(f"\n=== {obs_title}: {len(candidates)} Detektoren ===")
 
-        for _, row in epochs.iterrows():
-            obs_id = row["obs_id"]
-            detector = row["detector"]
-            local_path = None
-            try:
-                local_path = download_cal_file(obs_id)
-                dm = open_roman_asdf(local_path)
-                meta = summarize_metadata(dm)
+        for detector, rows in candidates.items():
+            if (obs_title, detector) in already_done:
+                print(f"  [{detector}] bereits vorhanden, uebersprungen.")
+                continue
 
-                fname = f"{program_slug}_{detector}.png"
-                out_path = OUT_DIR / fname
-                save_preview_png(dm, out_path, cmap="gray")
-                print(f"  [{detector}] -> {fname}")
+            for _, row in rows.iterrows():
+                obs_id = row["obs_id"]
+                local_path = None
+                try:
+                    local_path = download_cal_file(obs_id)
+                    dm = open_roman_asdf(local_path)
+                    meta = summarize_metadata(dm)
 
-                index_rows.append(
-                    {
-                        "dateiname": fname,
-                        "programm": obs_title,
-                        "detector": detector,
-                        "obs_id": obs_id,
-                        "mjd": float(row["t_min"]),
-                        "optical_element": meta.get("optical_element", ""),
-                        "target_ra": meta.get("target_ra", ""),
-                        "target_dec": meta.get("target_dec", ""),
-                    }
-                )
-            except Exception:  # noqa: BLE001
-                print(f"  [{detector}] FEHLER, wird uebersprungen:")
-                traceback.print_exc()
-            finally:
-                if local_path is not None and local_path.exists():
-                    os.remove(local_path)
+                    fname = f"{program_slug}_{detector}.png"
+                    out_path = OUT_DIR / fname
+                    save_preview_png(dm, out_path, cmap="gray")
+                    print(f"  [{detector}] -> {fname} (Epoche {obs_id})")
 
-    index_csv = OUT_DIR / "index.csv"
+                    index_rows.append(
+                        {
+                            "dateiname": fname,
+                            "programm": obs_title,
+                            "detector": detector,
+                            "obs_id": obs_id,
+                            "mjd": float(row["t_min"]),
+                            "optical_element": meta.get("optical_element", ""),
+                            "target_ra": meta.get("target_ra", ""),
+                            "target_dec": meta.get("target_dec", ""),
+                        }
+                    )
+                    break  # Erfolg -- naechste Kandidaten-Epoche fuer diesen Detektor nicht mehr noetig
+                except Exception:  # noqa: BLE001
+                    print(f"  [{detector}] FEHLER bei Epoche {obs_id}, versuche naechste Kandidaten-Epoche:")
+                    traceback.print_exc()
+                finally:
+                    if local_path is not None and local_path.exists():
+                        os.remove(local_path)
+            else:
+                print(f"  [{detector}] alle Kandidaten-Epochen fehlgeschlagen -- ueberspringe Detektor.")
+
     pd.DataFrame(index_rows).to_csv(index_csv, index=False)
     print(f"\n{len(index_rows)} Vorschaubilder gerendert, Index unter {index_csv}")
 

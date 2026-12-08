@@ -49,8 +49,17 @@ mit denen auch der Rest dieses Repos arbeitet.
 Abgedeckt sind alle vier oeffentlichen Roman-Programme aus
 `data/roman_public_bulge_timedomain_observations.csv`:
 - CAR 166 (Crowded Field Time Series, unser Hauptfeld): alle 18 Detektoren
-- CAR-910 (Early GBTDS observations), CAR-912 (zweites Crowded Field),
-  CAR-167 (Crowded Field Guiding): je 4 Detektoren zur Abwechslung
+- CAR-910 (Early GBTDS observations): 3 von 4 versuchten Detektoren
+  (WFI04 scheiterte an mehreren Kandidaten-Epochen mit 404-Fehlern bei MAST)
 
-Jeweils die erste verfuegbare Epoche pro Detektor. `index.csv` listet
-Dateiname, Programm, Detektor, Beobachtungs-ID, MJD und Zielkoordinaten.
+**CAR-912 (zweites Crowded Field) und CAR-167 (Crowded Field Guiding)
+fehlen komplett**: Fuer beide Programme lieferte MAST fuer *jeden*
+getesteten Detektor und *jede* von bis zu 6 versuchten Kandidaten-Epochen
+einen 404-Fehler beim Abruf der `_cal.asdf`-Datei -- die Rohdatenprodukte
+scheinen fuer diese beiden Programme (zumindest fuer die fruehen Epochen)
+oeffentlich nicht abrufbar zu sein, aehnlich den vereinzelten 404-Luecken,
+die auch bei CAR 166 in Schritt 6 aufgefallen sind, nur hier durchgaengig.
+
+Jeweils die erste erfolgreich abrufbare Epoche pro Detektor. `index.csv`
+listet Dateiname, Programm, Detektor, Beobachtungs-ID, MJD und
+Zielkoordinaten.

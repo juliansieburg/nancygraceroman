@@ -12,6 +12,11 @@ Gedacht als Startpunkt, der spaeter leicht um die Roman-Durchmusterungen ab
 dem 1. Januar 2027 (insb. den **Galactic Bulge Time Domain Survey**, GBTDS)
 erweitert werden kann.
 
+Im Ordner [`fotos_teleskop/`](fotos_teleskop/) liegen 307 oeffentliche
+NASA-Fotos **vom Teleskop selbst** (Bau, Integration, Start) -- zur
+Unterscheidung von den wissenschaftlichen MAST-Daten, mit denen der Rest
+dieses Repos arbeitet (Himmelsaufnahmen, die das Teleskop *gemacht* hat).
+
 ## Ueberblick
 
 ```

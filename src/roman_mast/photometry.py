@@ -187,6 +187,198 @@ def aperture_flux_at_radec(
     }
 
 
+def _full_frame_bad_mask(dq: np.ndarray | None) -> np.ndarray | None:
+    """Wandelt ein DQ-Array in eine volle Boolean-Maske (True = SATURATED/DO_NOT_USE)."""
+    if dq is None:
+        return None
+    from roman_datamodels.dqflags import pixel as dq_pixel
+
+    bad_bits = int(dq_pixel.DO_NOT_USE) | int(dq_pixel.SATURATED)
+    return (dq.astype(np.int64) & bad_bits) != 0
+
+
+def build_effective_psf(
+    data: np.ndarray,
+    *,
+    dq: np.ndarray | None = None,
+    fwhm: float = 2.5,
+    threshold_sigma: float = 15.0,
+    cutout_size: int = 25,
+    oversampling: int = 2,
+    max_stars: int = 40,
+    edge_margin: int = 60,
+    min_separation: float = 20.0,
+):
+    """Baut ein empirisches PSF-Modell (ePSF) aus hellen, isolierten,
+    NICHT gesaettigten Sternen im Bild (`photutils.psf.EPSFBuilder`).
+
+    EXPERIMENTELL -- bewusst nicht im Haupt-Workflow verwendet. Der
+    naheliegende Plan war, damit auch Sterne zu vermessen, deren PSF-Kern
+    in einzelnen Epochen teilweise gesaettigt ist (PSF-Anpassung nur auf
+    den ungesaettigten Fluegel-Pixeln, via `mask`). Ein Test an echten
+    CAR-166-Daten (siehe README, Abschnitt "Schritt 5") zeigte aber: Die
+    Flussamplitude der PSF-Anpassung ist in diesem dichten Feld instabil
+    (Abweichungen zwischen Epochen von 50 % bis zu unphysikalisch
+    negativen Werten) -- und zwar nicht nur bei stark gesaettigten
+    Sternen, sondern auch bei normal hellen. Das ist kein Bug-Fix-Kandidat
+    fuer einen schnellen Nachmittag, sondern braucht entweder ein feineres
+    ePSF-Modell (hoeheres Oversampling, mehr Referenzsterne, robustere
+    lokale Hintergrundschaetzung) oder echtes simultanes Multi-Stern-
+    Fitting ueber `SourceGrouper`. Diese Funktionen bleiben im Code als
+    dokumentierter, ehrlicher Ausgangspunkt fuer diese Weiterentwicklung,
+    werden aber NICHT von `scripts/03_build_lightcurves.py` genutzt.
+
+    Parameters
+    ----------
+    min_separation:
+        Mindestabstand (Pixel) zum naechsten anderen detektierten Stern,
+        damit ein Kandidat als "isoliert" gilt (sonst verzerrt ein
+        Nachbarstern das PSF-Modell).
+    """
+    from astropy.nddata import NDData
+    from photutils.detection import DAOStarFinder
+    from photutils.psf import EPSFBuilder, extract_stars
+
+    mean, median, std = sigma_clipped_stats(data, sigma=3.0)
+    finder = DAOStarFinder(fwhm=fwhm, threshold=threshold_sigma * std)
+    sources = finder(data - median)
+    if sources is None or len(sources) == 0:
+        raise ValueError("Keine Quellen fuer den PSF-Aufbau gefunden.")
+
+    sources.sort("flux")
+    sources.reverse()
+
+    xs = np.asarray(sources["x_centroid"], dtype=float)
+    ys = np.asarray(sources["y_centroid"], dtype=float)
+
+    ny, nx = data.shape
+    half = cutout_size // 2 + 2
+    bad_mask = _full_frame_bad_mask(dq)
+
+    def _box_is_bad(cx: int, cy: int) -> bool:
+        if bad_mask is None:
+            return False
+        y0, y1 = max(0, cy - half), min(ny, cy + half + 1)
+        x0, x1 = max(0, cx - half), min(nx, cx + half + 1)
+        return bool(np.any(bad_mask[y0:y1, x0:x1]))
+
+    chosen_x, chosen_y = [], []
+    for x, y in zip(xs, ys):
+        if x < edge_margin or x > nx - edge_margin or y < edge_margin or y > ny - edge_margin:
+            continue
+        if _box_is_bad(int(round(x)), int(round(y))):
+            continue
+        if chosen_x:
+            dist = np.min(np.hypot(np.asarray(chosen_x) - x, np.asarray(chosen_y) - y))
+            if dist < min_separation:
+                continue
+        # Nachbarn aus der vollen Quellliste ausschliessen (nicht nur bereits gewaehlte)
+        other_dist = np.hypot(xs - x, ys - y)
+        if np.sum(other_dist < min_separation) > 1:  # der Stern selbst zaehlt mit
+            continue
+        chosen_x.append(x)
+        chosen_y.append(y)
+        if len(chosen_x) >= max_stars:
+            break
+
+    if len(chosen_x) < 5:
+        raise ValueError(
+            f"Nur {len(chosen_x)} isolierte, nicht gesaettigte Sterne gefunden -- "
+            "zu wenige fuer ein robustes ePSF-Modell."
+        )
+
+    stars_tbl = Table()
+    stars_tbl["x"] = chosen_x
+    stars_tbl["y"] = chosen_y
+
+    nddata = NDData(data=data - median)
+    stars = extract_stars(nddata, stars_tbl, size=cutout_size)
+
+    builder = EPSFBuilder(oversampling=oversampling, maxiters=8, progress_bar=False)
+    epsf, _fitted_stars = builder(stars)
+    return epsf
+
+
+def psf_flux_at_radec(
+    data: np.ndarray,
+    wcs,
+    ra: float,
+    dec: float,
+    psf_model,
+    *,
+    dq: np.ndarray | None = None,
+    fit_shape: tuple[int, int] = (7, 7),
+    aperture_radius: float = 5.0,
+) -> dict:
+    """Misst den Fluss an einer Himmelsposition per PSF-Anpassung.
+
+    EXPERIMENTELL, mit bekannten Stabilitaetsproblemen -- siehe
+    Docstring von `build_effective_psf` und README, Abschnitt "Schritt 5".
+    Nicht fuer echte Lichtkurven verwenden, ohne die Flusswerte vorher
+    gegen eine unabhaengige Methode (z.B. `aperture_flux_at_radec`) zu
+    pruefen.
+
+    Im Unterschied zu `aperture_flux_at_radec` werden SATURATED/DO_NOT_USE-
+    Pixel nicht als Totalausschluss behandelt, sondern der PSF-Anpassung
+    als maskiert (ignoriert) uebergeben: Die Flussnormierung ergibt sich
+    dann aus den verbleibenden, gueltigen PSF-Pixeln (meist die Fluegel)
+    relativ zum bekannten PSF-Modell. Das erlaubt, auch Sterne mit
+    teilweise gesaettigtem Kern noch sinnvoll zu vermessen.
+
+    Returns
+    -------
+    dict mit x, y, flux, flux_err, n_masked_in_fit_window und einem
+    `fit_failed`-Flag (True, wenn die Anpassung fehlschlug oder die
+    Position ausserhalb des WCS-Gueltigkeitsbereichs lag).
+    """
+    from photutils.psf import PSFPhotometry
+
+    x, y = wcs.invert(ra, dec)
+    if not (np.isfinite(x) and np.isfinite(y)):
+        return {
+            "x": float("nan"), "y": float("nan"),
+            "flux": float("nan"), "flux_err": float("nan"),
+            "n_masked_in_fit_window": -1, "fit_failed": True,
+        }
+
+    bad_mask = _full_frame_bad_mask(dq)
+    half_h, half_w = fit_shape[0] // 2, fit_shape[1] // 2
+    ny, nx = data.shape
+    y0, y1 = max(0, int(round(y)) - half_h), min(ny, int(round(y)) + half_h + 1)
+    x0, x1 = max(0, int(round(x)) - half_w), min(nx, int(round(x)) + half_w + 1)
+    n_masked = int(np.sum(bad_mask[y0:y1, x0:x1])) if bad_mask is not None else 0
+
+    init_params = Table()
+    init_params["x"] = [x]
+    init_params["y"] = [y]
+
+    psfphot = PSFPhotometry(psf_model, fit_shape=fit_shape, aperture_radius=aperture_radius)
+    try:
+        result = psfphot(data, mask=bad_mask, init_params=init_params)
+    except Exception:
+        return {
+            "x": float(x), "y": float(y),
+            "flux": float("nan"), "flux_err": float("nan"),
+            "n_masked_in_fit_window": n_masked, "fit_failed": True,
+        }
+
+    if result is None or len(result) == 0:
+        return {
+            "x": float(x), "y": float(y),
+            "flux": float("nan"), "flux_err": float("nan"),
+            "n_masked_in_fit_window": n_masked, "fit_failed": True,
+        }
+
+    row = result[0]
+    flux = float(row["flux_fit"])
+    flux_err = float(row["flux_err"]) if np.isfinite(row["flux_err"]) else float("nan")
+    return {
+        "x": float(x), "y": float(y),
+        "flux": flux, "flux_err": flux_err,
+        "n_masked_in_fit_window": n_masked, "fit_failed": False,
+    }
+
+
 def light_curves_to_table(records: list[dict]) -> Table:
     """Wandelt eine Liste von Messungen (ein dict pro Stern/Epoche) in eine Tabelle um."""
     return Table(rows=records, names=list(records[0].keys())) if records else Table()

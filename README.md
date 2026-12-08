@@ -298,6 +298,51 @@ eine sinnvolle Konsistenzpruefung: Unsere Pipeline unterdrueckt korrekt
 falsch-positive Variabilitaet, erkennt aber erwartungsgemaess auch keine
 Variabilitaet, deren Periode weit ueber der eigenen Beobachtungsdauer liegt.
 
+## Schritt 5: PSF-Photometrie (Experiment -- nicht erfolgreich)
+
+Naheliegende Idee, um die in Schritt 3 verworfenen 79 % der Messungen zu
+retten: statt Apertur-Summen eine **PSF-Anpassung** (`photutils.psf`)
+zu verwenden, bei der SATURATED/DO_NOT_USE-Pixel nur maskiert (statt der
+ganze Stern verworfen) werden -- die Flussamplitude ergibt sich dann aus
+den verbleibenden, gueltigen PSF-Fluegel-Pixeln relativ zu einem
+empirischen PSF-Modell (ePSF, gebaut aus isolierten, nicht gesaettigten
+Referenzsternen desselben Bildes).
+
+Implementiert in `src/roman_mast/photometry.py`
+(`build_effective_psf`, `psf_flux_at_radec`) und an zwei echten
+Epochen von WFI01 (CAR 166) getestet.
+
+**Ergebnis: Die Methode ist in diesem Feld nicht stabil genug, um sie zu
+nutzen.** Bei den hellsten (am staerksten gesaettigten) Sternen ist die
+angepasste Flussamplitude teils **negativ und schwankt um Faktoren von
+-17 bis +50** zwischen zwei Epochen nur 5 Stunden auseinander -- physikalisch
+unmoeglich. Ueberraschend: Auch bei normal hellen, unproblematischen
+Sternen (deutlich unterhalb der Saettigungsgrenze) springt die Flussamplitude
+zwischen den zwei Epochen teils um 50-90 %, weit ausserhalb der erwarteten
+Photon-Rausch-Grenze (~1 %). Eine `SourceGrouper`-basierte simultane
+Mehrstern-Anpassung (der uebliche Fix fuer Crowding in PSF-Photometrie)
+aenderte am Ergebnis fuer den getesteten Stern nichts, da sein naechster
+Nachbar ausserhalb des Grouping-Radius lag -- das Problem liegt also nicht
+(nur) an unmittelbarer Quellen-Ueberlappung.
+
+Wahrscheinliche Ursache: Das ePSF-Modell (Oversampling nur 2x, aus relativ
+wenigen isolierten Referenzsternen gebaut) bildet die tatsaechliche,
+subpixel-abhaengige PSF-Form von Roman/WFI nicht praezise genug ab, und/oder
+die extreme Felddichte (~50.000 detektierte Quellen auf einem 4088x4088-Detektor,
+mittlerer Sternabstand nur ~18 Pixel) sorgt fuer leichte Flusskontamination
+durch Nachbarn, die eine einfache Einzelstern-PSF-Anpassung nicht korrekt
+herausrechnet.
+
+**Fazit:** Dieser Ansatz braucht entweder ein deutlich feineres ePSF-Modell
+(hoeheres Oversampling, mehr/bessere Referenzsterne, robuste lokale
+Hintergrundschaetzung pro Anpassung) oder echtes simultanes
+Multi-Stern-Fitting ueber groessere Gruppenradien -- beides mehr als ein
+Nachmittag Arbeit. Die Funktionen bleiben im Code als dokumentierter,
+ehrlicher Ausgangspunkt, werden aber **nicht** von
+`scripts/03_build_lightcurves.py` verwendet: Die validierte
+Apertur-Photometrie aus Schritt 3 bleibt die verlaesslichere Methode fuer
+diese Pipeline.
+
 ## Technischer Hintergrund: Datenformat
 
 Roman liefert seine Daten im **ASDF**-Format (Advanced Scientific Data

@@ -13,7 +13,10 @@ Kalibrierung) zurueckfuehren. Das ist ein ehrlicher Nullbefund, kein
 Fehlschlag der Methode -- die Pipeline funktioniert nachweislich
 korrekt (sie erkennt einen bekannten 240-Tage-Veraenderlichen konsistent
 als *nicht* variabel innerhalb einer zu kurzen Basislinie) und die
-Grenzen jedes Ansatzes sind dokumentiert.
+Grenzen jedes Ansatzes sind dokumentiert. Eine echte strukturelle
+Entdeckung gab es aber doch: CAR-910 (siehe Punkt 7) ist entgegen der
+urspruenglichen Annahme kein Monitoring-Programm, sondern ein
+Raster-/Mosaik-Scan der galaktischen Bulge.
 
 ## 1. Erste Lichtkurven auf CAR 166 (WFI01, 20 Epochen, 13 Tage)
 
@@ -105,42 +108,66 @@ zwei Antworten:
     Detektor und jede von bis zu 6 Kandidaten-Epochen komplett
     unzugaenglich (durchgaengig 404 bei MAST).
 
-## 7. CAR-910 (Early GBTDS observations) -- Struktur geklaert, Suche laeuft
+## 7. CAR-910 (Early GBTDS observations): Entdeckung -- es ist ein Raster-Scan, keine Stare-Sequenz
 
 Im Rahmen der fortgesetzten Suche nach Auffaelligkeiten wurde das
 bisher unerforschte Feld CAR-910 (galaktische Bulge, Pilotbeobachtungen
 fuer den spaeteren Microlensing-Survey GBTDS) untersucht.
 
-- **Wichtige Struktur-Erkenntnis:** Die 504 Epochen von WFI01 verteilen
+- **Erste Struktur-Erkenntnis:** Die 504 Epochen von WFI01 verteilen
   sich exakt auf 6 Filter (F062, F184, F213, F106, F129, F158) mit je
   84 Epochen -- aber **jeder Filter kommt nur einmal vor**, nicht
   wiederholt. Die 6 Blocks gruppieren sich zu zwei "Farb-Visits": F062/
   F184/F213 zu Beginn (Tag 0, ~7.3h), F106/F129/F158 am Ende (Tag ~4.5,
-  ~7.3h). CAR-910 ist damit **kein Monitoring-Programm wie CAR 166**,
-  sondern eine zweimalige Farbcharakterisierung -- fuer eine
-  filterbasierte Lichtkurve ueber die volle Basislinie ungeeignet.
-- **Neuer Analyseansatz:** Innerhalb eines einzelnen Filterblocks gibt
-  es 84 Epochen auf nur ~2.4 Stunden (~1.7 min Kadenz) -- eine deutlich
-  kuerzere Zeitskala als bisher untersucht (gut geeignet fuer schnelle
-  Transienten wie kurzperiodische Bedeckungsveraenderliche oder Flares).
-  Eine entsprechende Suche (`scripts/08_car910_short_timescale.py`,
-  Filter F158, Detektoren WFI01/WFI05/WFI10) laeuft zum Zeitpunkt dieser
-  Zusammenfassung noch -- Ergebnisse folgen in einer Aktualisierung
-  dieser Datei bzw. im README.
+  ~7.3h). CAR-910 ist damit kein Monitoring-Programm wie CAR 166.
+- **Versuch:** Da jeder Filterblock 84 Epochen auf nur ~2.4 Stunden
+  enthaelt (~1.7 min Kadenz), wurde vermutet, dass sich darin zumindest
+  eine *kurze* Lichtkurve bauen liesse (`scripts/08_car910_short_timescale.py`,
+  Filter F158, Detektoren WFI01/WFI05/WFI10).
+- **Tatsaechlicher Befund -- eine echte strukturelle Entdeckung:**
+  Von 5020 Messungen waren **4971 (99 %) ungueltig** -- weit mehr als
+  die 79-87 % Saettigungsausfall bei CAR 166. Der Grund ist nicht
+  Saettigung: Fast jeder Referenzstern ist **nur in der allerersten
+  Epoche messbar**, ab der zweiten bis dritten Epoche faellt seine
+  Himmelsposition komplett ausserhalb des WCS-Gueltigkeitsbereichs der
+  jeweiligen Aufnahme (`wcs.invert()` liefert NaN/NaN statt einer
+  Pixelposition). Direkter Abgleich der Katalog-Koordinaten
+  (`s_ra`/`s_dec`) besaetigt die Ursache: **Dieser Filterblock ist kein
+  stehendes Feld, sondern ein Raster-/Mosaik-Scan.** Die Teleskop-
+  Pointing-Position aendert sich bei fast jeder der 84 Aufnahmen
+  (median ~237 Bogensekunden Schwenk alle ~100 Sekunden, insgesamt
+  ueber ~3.84 Grad RA x 3.26 Grad Dec der Bulge verteilt, mit 24
+  Richtungswechseln -- ein Zickzack-/Boustrophedon-Muster, typisch fuer
+  eine Flaechen-Kartierung, nicht fuer eine Zeitserie).
+- **Konsequenz:** CAR-910 (zumindest dieser F158-Block, vermutlich alle
+  6 Filterblocks) ist eine fruehe **Flaechen-Kartierung/Pointing-
+  Kalibrierung der GBTDS-Bulge-Region**, keine Zeitreihen-Beobachtung
+  eines einzelnen Feldes. Eine Lichtkurve einzelner Sterne ist aus
+  diesen Daten grundsaetzlich **nicht moeglich** -- nicht wegen
+  Datenluecken bei MAST (wie bei CAR-912/CAR-167), sondern weil das
+  Programm selbst methodisch anders angelegt ist als vermutet. Das ist
+  die eigentliche "Auffaelligkeit" dieser Untersuchung: keine neue
+  Sternvariabilitaet, aber eine bisher nicht dokumentierte strukturelle
+  Eigenschaft des Programms. 0 Kandidaten gemeldet (`data/
+  roman_variable_candidates_car910_f158_short.csv`) -- konsequent leer,
+  weil praktisch keine Sterne genug gueltige Punkte fuer einen Test
+  hatten, nicht weil echte Variabilitaet ausgeschlossen wurde.
 
 ## Gesamtfazit
 
 Die Pipeline ist auf allen getesteten Feldern, Detektoren und
-Zeitskalen **methodisch sauber, aber ohne neue Entdeckung** geblieben.
-Das liegt plausibel an drei Faktoren, die sich durch alle Schritte
-ziehen: (1) MAST stellt zum jetzigen fruehen Zeitpunkt nur
+Zeitskalen **methodisch sauber, aber ohne neue Sternvariabilitaet**
+geblieben. Das liegt plausibel an vier Faktoren, die sich durch alle
+Schritte ziehen: (1) MAST stellt zum jetzigen fruehen Zeitpunkt nur
 Commissioning-Daten bereit, keine echten GBTDS-Durchmusterungsdaten
 (die erst ab 1. Januar 2027 beginnen); (2) die verfuegbaren Basislinien
 (13 Tage, zwei Visits) sind fuer die in diesen Feldern erwarteten
 Perioden (Monate bei LPVs) strukturell zu kurz; (3) wiederkehrende
 MAST-404-Luecken (teils ganze Detektoren, teils einzelne Programme)
-schraenken die effektive Stichprobe weiter ein. Jeder dieser Punkte ist
-dokumentiert, nicht verschleiert -- die naechste sinnvolle
-Ausbaustufe waere entweder eine laengere, echte GBTDS-Basislinie
-(ab 2027) oder eine gezielte Suche nach kurzperiodischen Signalen
-innerhalb einzelner Visits (siehe Punkt 7, in Arbeit).
+schraenken die effektive Stichprobe weiter ein; (4) CAR-910 ist, wie
+in Punkt 7 gezeigt, gar kein Monitoring-Programm, sondern ein
+Flaechen-Scan -- fuer Zeitreihen-Photometrie strukturell ungeeignet.
+Jeder dieser Punkte ist dokumentiert, nicht verschleiert -- die
+naechste sinnvolle Ausbaustufe waere eine laengere, echte
+GBTDS-Basislinie ab 2027, sobald das eigentliche Monitoring-Programm
+beginnt.

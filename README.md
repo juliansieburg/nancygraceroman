@@ -458,6 +458,57 @@ Ergebnisdateien: `data/roman_lightcurves_car166_dense.csv` (roh),
 Korrektur), `data/roman_variable_candidates_car166_dense_raw.csv` und
 `..._detrended.csv` (beide leer -- keine Kandidaten ueber der Schwelle).
 
+## Schritt 8: CAR-910 (Early GBTDS observations) -- Entdeckung: Raster-Scan statt Zeitreihe
+
+Fortsetzung der Auffaelligkeiten-Suche auf einem bisher unerforschten
+Feld: CAR-910 ("Early GBTDS observations", galaktische Bulge,
+Pilotbeobachtungen fuer den spaeteren Microlensing-Survey GBTDS).
+
+**Struktur:** Die 504 WFI01-Epochen verteilen sich exakt auf 6 Filter
+(F062, F184, F213, F106, F129, F158) mit je 84 Epochen, aber jeder
+Filter kommt nur **einmal** vor. Die 6 Bloecke gruppieren sich zu zwei
+"Farb-Visits" (F062/F184/F213 bei Tag 0, F106/F129/F158 bei Tag ~4.5,
+je ~7.3h). Jeder Filterblock selbst deckt 84 Epochen auf nur ~2.4
+Stunden ab (~1.7 min Kadenz) -- eine deutlich kuerzere Zeitskala als
+bisher untersucht.
+
+**Versuch** (`scripts/08_car910_short_timescale.py`): Apertur-
+Photometrie auf einem einzelnen Filterblock (F158) ueber die
+Detektoren WFI01, WFI05 und WFI10, um nach schnellen Transienten
+(kurzperiodische Bedeckungsveraenderliche, Flares) innerhalb der 2.4h
+zu suchen.
+
+**Ergebnis -- eine echte strukturelle Entdeckung statt einer
+Variabilitaet:** Von 5020 Messungen waren 4971 (99 %) ungueltig --
+deutlich mehr als die 79-87 % Saettigungsausfall bei CAR 166, und aus
+einem anderen Grund. Fast jeder Referenzstern ist nur in der
+**allerersten** Epoche messbar; ab der zweiten/dritten Epoche liegt
+seine Himmelsposition komplett ausserhalb des WCS-Gueltigkeitsbereichs
+der jeweiligen Aufnahme (`wcs.invert()` liefert NaN statt einer
+Pixelposition) -- keine Saettigung, sondern "Stern nicht mehr im
+Bild". Ein direkter Abgleich der Katalog-Pointing-Koordinaten
+(`s_ra`/`s_dec`) bestaetigt die Ursache: **Dieser Filterblock ist kein
+stehendes Feld, sondern ein Raster-/Mosaik-Scan.** Die Pointing-
+Position aendert sich bei fast jeder der 84 Aufnahmen (Median ~237
+Bogensekunden Schwenk alle ~100 Sekunden, insgesamt ueber ~3.84° RA x
+3.26° Dec der Bulge verteilt, mit 24 Richtungswechseln -- ein Zickzack-
+/Boustrophedon-Muster, typisch fuer eine Flaechen-Kartierung).
+
+**Fazit:** CAR-910 (zumindest dieser F158-Block, vermutlich alle 6
+Filterbloecke) ist eine fruehe **Flaechen-Kartierung/Pointing-
+Kalibrierung der GBTDS-Bulge-Region**, keine Zeitreihen-Beobachtung
+eines einzelnen Feldes wie CAR 166. Eine Lichtkurve einzelner Sterne
+ist aus diesen Daten grundsaetzlich nicht moeglich -- nicht wegen
+MAST-Datenluecken (wie bei CAR-912/CAR-167), sondern weil das Programm
+selbst methodisch anders angelegt ist als urspruenglich angenommen.
+0 Kandidaten gemeldet (`data/roman_variable_candidates_car910_f158_short.csv`),
+aber konsequent leer, weil fast keine Sterne genug gueltige Punkte fuer
+einen Test hatten -- kein Nullbefund zu Variabilitaet, sondern ein
+struktureller Befund zum Programm selbst.
+
+Ergebnisdateien: `data/roman_lightcurves_car910_f158_short.csv`,
+`data/roman_variable_candidates_car910_f158_short.csv` (leer).
+
 ## Technischer Hintergrund: Datenformat
 
 Roman liefert seine Daten im **ASDF**-Format (Advanced Scientific Data

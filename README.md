@@ -170,6 +170,83 @@ program        : 1087
 Das erzeugte Vorschaubild (`data/roman_preview.png`) zeigt ein 4088x4088-Pixel-
 Sternfeld mit deutlich sichtbaren Beugungsspitzen an hellen Sternen.
 
+## Schritt 3: Lichtkurven aus mehreren Epochen bauen (Variabilitaetssuche)
+
+```bash
+python scripts/03_build_lightcurves.py
+```
+
+Das Skript waehlt 20 Epochen des Feldes **CAR 166 "Crowded Field Time
+Series"** (LMC, Detektor WFI01, Zeitspanne 13.18 Tage, zwei Visits:
+5 Belichtungen am ersten Tag, 15 weitere 13 Tage spaeter) und baut daraus
+echte Helligkeits-Zeitreihen:
+
+1. Laedt **jeweils nur eine** `_cal.asdf`-Datei (~110-200 MB), wertet sie
+   sofort aus und loescht sie danach wieder -- das 2-GB-Budget bleibt so
+   unabhaengig von der Epochenzahl eingehalten.
+2. Findet im ersten Bild per `photutils.DAOStarFinder` bis zu 20 helle
+   Referenzsterne und verfolgt sie ueber ihre Himmelsposition (RA/Dec via
+   GWCS), nicht ueber feste Pixelkoordinaten.
+3. Misst pro Stern und Epoche den Fluss per Apertur-Photometrie
+   (`src/roman_mast/photometry.py`) und markiert Messungen als ungueltig
+   (NaN), wenn die Apertur SATURATED- oder DO_NOT_USE-Pixel enthaelt
+   (`datamodel.dq`), statt einen verfaelschten Wert stillschweigend zu
+   melden.
+4. Markiert Sterne mit robust signifikanter Streuung (`excess_sigma` ueber
+   dem Rauschen) als Variabilitaets-Kandidaten -- eine einfache, transparente
+   Heuristik, kein vollwertiger Variabilitaetsindex.
+
+### Ergebnisse (evidenzbasiert, Stand 8.12.2026)
+
+**Erster Versuch -- ein Mess-Artefakt, keine Entdeckung.** Der erste Lauf
+markierte alle 20 Referenzsterne als "hoch signifikant variabel"
+(`excess_sigma` bis 114, `fractional_rms` bis ~90 %). Das war **keine
+echte Variabilitaet**, sondern ein Artefakt der eigenen Methode: Die
+hellsten (und damit am ehesten gesaettigten) Sterne wurden bevorzugt als
+Referenzsterne ausgewaehlt, und die Apertur-Photometrie summierte zunaechst
+stillschweigend nur die gueltigen (nicht-NaN) Pixel. Sobald die gesaettigten
+PSF-Kernpixel eines Sterns in manchen Epochen als `DO_NOT_USE` maskiert
+waren, brach die gemessene Summe kuenstlich um ca. das Vierfache ein --
+das sah wie extreme Variabilitaet aus, war aber reines Masking-Rauschen.
+Bestaetigt durch direkten Vergleich der `data`/`dq`-Arrays derselben
+Sternposition in einer "hohen" und einer "niedrigen" Epoche.
+
+**Fix und zweiter Lauf.** `photometry.py` wurde angepasst: Referenzsterne
+mit gesaettigten Pixeln werden bereits bei der Auswahl verworfen, und jede
+Einzelmessung mit SATURATED/DO_NOT_USE-Pixeln in der Apertur wird als NaN
+statt als verfaelschter Messwert zurueckgegeben. Ergebnis: Von 400
+Messungen (20 Sterne x 20 Epochen) wurden **316 (79 %) als NaN markiert**
+-- in diesem dichten LMC-Feld ist praktisch jeder hinreichend helle Stern
+in mindestens einem Teil seiner Apertur in den meisten Epochen gesaettigt.
+Nur 6 Sterne hatten noch mindestens 5 gueltige Messpunkte (5-17 von 20).
+
+**Kein Nachweis echter Variabilitaet.** Bei allen 6 verbliebenen Sternen
+lag `excess_sigma` deutlich unter der Signifikanzschwelle (0.11-0.98,
+Schwelle: 4.0) -- die gemessene Streuung ist mit reinem Mess-/Photonrauschen
+vertraeglich. Auffaellig ist ein kleiner (~3-5 %), aber **bei allen 6
+Sternen gleichgerichteter** Helligkeitsunterschied zwischen den beiden
+Visits (Tag 1 vs. Tag 13) -- das ist ein Hinweis auf einen gemeinsamen
+Kalibrierungs-/Hintergrundeffekt zwischen den Visits (z.B. Himmelshintergrund
+oder Flatfield-Restfehler), nicht auf echte Sternvariabilitaet, da
+unabhaengige Sterne nicht synchron "pulsieren" wuerden. Die robuste
+MAD-Statistik hat diesen Effekt korrekterweise nicht als Variabilitaet
+gewertet, weil er nur eine kleine Minderheit der Messpunkte (die des
+ersten Visits) verschiebt.
+
+**Fazit:** Mit dieser einfachen Apertur-Photometrie auf einem einzelnen
+Detektor (WFI01) und 20 Epochen ueber 13 Tage gibt es **keine Evidenz fuer
+echte veraenderliche Sterne** unter den (wenigen) nicht-gesaettigten,
+gut vermessenen Referenzsternen. Das ist ein ehrlicher Nullbefund, kein
+Beweis der Abwesenheit von Variabilitaet: Die Stichprobe ist durch die
+Saettigungs-Maskierung stark ausgeduennt (nur 6 von 20 Sternen, je 5-17
+Punkte), und eine seriöse Suche braeuchte mehr Detektoren/Epochen,
+PSF-Photometrie (statt einfacher Apertur-Photometrie) und eine
+Faint-End-Stichprobe, die nicht von Saettigung betroffen ist. Ergebnisse:
+`data/roman_lightcurves_car166.csv` (alle Messungen),
+`data/roman_variable_candidates_car166.csv` (leer -- keine Kandidaten),
+`data/roman_lightcurves_preview.png` (Lichtkurven der 6 am besten
+vermessenen Sterne).
+
 ## Technischer Hintergrund: Datenformat
 
 Roman liefert seine Daten im **ASDF**-Format (Advanced Scientific Data

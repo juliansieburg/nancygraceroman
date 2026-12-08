@@ -137,12 +137,29 @@ def plot_light_curves(lc_table: Table, variable_table: Table) -> None:
     import matplotlib.pyplot as plt
 
     if len(variable_table) == 0:
-        print("Keine Sterne mit ausreichend Datenpunkten fuer die Variabilitaetspruefung.")
-        return
+        print("Keine Sterne ueberschreiten die Signifikanzschwelle (sigma_threshold) "
+              "-- entweder zu wenige gueltige Messpunkte oder keine signifikante Variabilitaet.")
+        print("Zeige stattdessen die am besten vermessenen Sterne (meiste gueltige "
+              "Datenpunkte) zur visuellen Kontrolle.")
+        n_valid = {
+            star_id: int(np.sum(np.isfinite(np.asarray(
+                lc_table[lc_table["star_id"] == star_id]["flux"], dtype=float
+            ))))
+            for star_id in sorted(set(lc_table["star_id"]))
+        }
+        top_ids = sorted(n_valid, key=n_valid.get, reverse=True)[:6]
+        top_ids = [sid for sid in top_ids if n_valid[sid] >= 5]
+        if not top_ids:
+            print("Zu wenige gueltige Datenpunkte fuer irgendeinen Stern -- kein Plot erzeugt.")
+            return
+        excess_lookup = {}
+    else:
+        top_ids = list(variable_table["star_id"][: min(6, len(variable_table))])
+        excess_lookup = {
+            row["star_id"]: row["excess_sigma"] for row in variable_table
+        }
 
-    n_show = min(6, len(variable_table))
-    top_ids = list(variable_table["star_id"][:n_show])
-
+    n_show = len(top_ids)
     fig, axes = plt.subplots(n_show, 1, figsize=(8, 2.2 * n_show), sharex=True)
     if n_show == 1:
         axes = [axes]
@@ -151,14 +168,17 @@ def plot_light_curves(lc_table: Table, variable_table: Table) -> None:
         sub = lc_table[lc_table["star_id"] == star_id]
         sub = sub[np.isfinite(sub["flux"])]
         sub = sub[np.argsort(sub["mjd"])]
-        excess = variable_table[variable_table["star_id"] == star_id]["excess_sigma"][0]
         ax.errorbar(
             sub["mjd"], sub["flux"],
             yerr=np.sqrt(np.abs(sub["flux"])),
             fmt="o", ms=4, capsize=2,
         )
         ax.set_ylabel("Fluss [DN/s]")
-        ax.set_title(f"star_id={star_id}, excess_sigma={excess:.1f}", fontsize=9)
+        excess = excess_lookup.get(star_id)
+        title = f"star_id={star_id}, n={len(sub)}"
+        if excess is not None:
+            title += f", excess_sigma={excess:.1f}"
+        ax.set_title(title, fontsize=9)
 
     axes[-1].set_xlabel("MJD")
     fig.tight_layout()

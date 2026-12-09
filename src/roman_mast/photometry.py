@@ -115,6 +115,49 @@ def detect_reference_stars(
     return stars
 
 
+def detect_all_sources(
+    data: np.ndarray,
+    wcs,
+    *,
+    dq: np.ndarray | None = None,
+    fwhm: float = 2.5,
+    threshold_sigma: float = 20.0,
+    edge_margin: int = 50,
+) -> Table:
+    """Findet ALLE Quellen oberhalb der Schwelle in einem Bild (nicht nur die
+    N hellsten), fuer die Suche nach bewegten Objekten (Asteroiden/TNOs):
+    im Gegensatz zu `detect_reference_stars` werden keine Sterne verworfen,
+    da ein bewegtes Objekt an jeder Helligkeit/Position auftreten kann.
+
+    Returns
+    -------
+    `astropy.table.Table` mit Spalten x, y, ra, dec, flux -- eine Zeile pro
+    detektierter Quelle.
+    """
+    from photutils.detection import DAOStarFinder
+
+    mean, median, std = sigma_clipped_stats(data, sigma=3.0)
+    finder = DAOStarFinder(fwhm=fwhm, threshold=threshold_sigma * std)
+    sources = finder(data - median)
+    if sources is None or len(sources) == 0:
+        return Table(names=["x", "y", "ra", "dec", "flux"])
+
+    ny, nx = data.shape
+    rows = []
+    for row in sources:
+        x, y = float(row["x_centroid"]), float(row["y_centroid"])
+        if x < edge_margin or x > nx - edge_margin or y < edge_margin or y > ny - edge_margin:
+            continue
+        if _box_has_bad_pixels(dq, int(round(x)), int(round(y)), 4):
+            continue
+        ra, dec = wcs(x, y)
+        rows.append({"x": x, "y": y, "ra": float(ra), "dec": float(dec), "flux": float(row["flux"])})
+
+    if not rows:
+        return Table(names=["x", "y", "ra", "dec", "flux"])
+    return Table(rows=rows)
+
+
 def aperture_flux_at_radec(
     data: np.ndarray,
     wcs,

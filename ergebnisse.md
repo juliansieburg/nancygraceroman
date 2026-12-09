@@ -153,6 +153,33 @@ fuer den spaeteren Microlensing-Survey GBTDS) untersucht.
   weil praktisch keine Sterne genug gueltige Punkte fuer einen Test
   hatten, nicht weil echte Variabilitaet ausgeschlossen wurde.
 
+## 8. Box-Least-Squares-Suche nach Bedeckungen/Transits (CAR 166)
+
+Alle bisherigen Checks nutzten eine MAD-basierte Streuungsstatistik,
+die eine kurze periodische Verdunkelung (Bedeckungsveraenderlicher,
+Transit) leicht uebersehen kann. Mit Box-Least-Squares (der
+Standardmethode aus der Kepler/TESS-Transitsuche) wurde das gezielt
+auf den bereits vorhandenen, dichten CAR-166-Daten (WFI01, 76 Epochen,
+Schritt 7) nachgeholt -- ohne neuen Download.
+
+- **Kein Kandidat ueber der Signifikanzschwelle** (SNR >= 7): hoechster
+  Wert 4.05 von 5 getesteten Sternen.
+- **Methodisch interessant:** 4 der 5 Sterne konvergierten auf eine
+  fast identische Periode (~1.44-1.48h) mit einer Transitdauer exakt am
+  Rand des getesteten Dauer-Gitters -- ein Alias-Artefakt der
+  Stichprobenkadenz (~5x die Median-Kadenz im zweiten Visit), kein
+  echtes Signal. Die phasengefalteten Lichtkurven zeigen bei keinem
+  Stern eine erkennbare kastenfoermige Verdunkelung.
+- **Einschraenkung:** Mit nur zwei kurzen Visits sind nur Perioden
+  <0.45 Tage ueberhaupt pruefbar -- fuer die in diesem Feld erwarteten
+  laengeren Perioden (Bedeckungsveraenderliche: Stunden-Tage, LPVs:
+  Monate) bleibt die Methode mit dieser Datenbasis blind.
+
+**Fazit:** Auch mit einer dedizierten Transit-/Bedeckungsmethode kein
+Hinweis auf periodische Helligkeitsaenderungen -- ein weiterer
+konsistenter Nullbefund, plus eine methodische Lehre (Vorsicht bei
+BLS-"Perioden" nahe kleinen Vielfachen der Abtastkadenz).
+
 ## Gesamtfazit
 
 Die Pipeline ist auf allen getesteten Feldern, Detektoren und

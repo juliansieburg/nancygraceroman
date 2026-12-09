@@ -509,6 +509,59 @@ struktureller Befund zum Programm selbst.
 Ergebnisdateien: `data/roman_lightcurves_car910_f158_short.csv`,
 `data/roman_variable_candidates_car910_f158_short.csv` (leer).
 
+## Schritt 9: Box-Least-Squares-Suche nach Bedeckungen/Transits (CAR 166)
+
+Alle bisherigen Variabilitaets-Checks (Schritt 3, 6, 7) nutzen eine
+MAD-basierte `excess_sigma`-Statistik, die auf insgesamt erhoehte
+Streuung reagiert -- eine kurze, periodische Verdunkelung (Bedeckungs-
+veraenderlicher, Transit) kann darin untergehen, wenn sie von vielen
+"normalen" Punkten verduennt wird. Box-Least-Squares (`astropy.
+timeseries.BoxLeastSquares`, die Standardmethode fuer Kepler/TESS-
+Transitsuchen) ist gezielt auf kastenfoermige, periodische
+Verdunkelungen ausgelegt.
+
+Datenbasis: die bereits in Schritt 7 heruntergeladene, dichte
+CAR-166-Lichtkurve (WFI01, 76 Epochen, 2 Visits) -- kein neuer
+MAST-Download noetig. Getestet wurden alle Sterne mit >=15 gueltigen
+Punkten (bevorzugt die Ensemble-detrendete Flussreihe), Periodenbereich
+0.06-0.45 Tage (nur innerhalb eines Visits robust pruefbar, siehe
+Einschraenkung unten).
+
+**Ergebnis: Keine Kandidaten.** 5 Sterne (`wfi01_4`, `wfi01_7`,
+`wfi01_10`, `wfi01_16`, `wfi01_17`) hatten genug Punkte fuer einen
+BLS-Test. Kein Stern erreichte die SNR-Schwelle von 7.0 (hoechster Wert:
+4.05 bei `wfi01_7`). **Auffaellig, aber kein echtes Signal:** 4 der 5
+Sterne konvergierten auf eine fast identische "beste" Periode
+(1.44-1.48h) bei einer Transitdauer, die exakt am oberen Rand des
+getesteten Dauer-Gitters (1.32h) lag -- ein klassisches Warnzeichen,
+dass BLS hier nicht ein echtes astrophysikalisches Signal findet,
+sondern an die Grenze des Suchgitters stoesst. Die phasengefalteten
+Lichtkurven (`data/roman_bls_preview.png`) zeigen bei keinem der 5
+Sterne eine erkennbare kastenfoermige Verdunkelung, nur Streuung. Die
+gemeinsame Periode (~1.44h) liegt zudem nahe 5x der Median-Kadenz im
+dichter abgetasteten zweiten Visit (~17-18 min) -- ein bekanntes
+Alias-Artefakt von Box-Least-Squares auf unregelmaessig abgetasteten
+Daten mit regelmaessigen Teilabschnitten, keine echte Periodizitaet.
+
+**Einschraenkung:** Mit nur zwei kurzen, 12 Tage getrennten Visits sind
+nur Perioden robust pruefbar, die mehrere Zyklen innerhalb eines
+einzelnen Visits zeigen (<0.45 Tage) -- laengere Perioden (typische
+Bedeckungsveraenderliche: Stunden bis Tage; die bekannten LPVs in
+diesem Feld: Monate) sind mit dieser Datenbasis nicht zugaenglich.
+
+**Fazit:** Auch mit einer dedizierten Transit-/Bedeckungssuche (statt
+der bisherigen MAD-Statistik) kein Hinweis auf periodische
+Helligkeitsaenderungen in den getesteten Sternen -- konsistent mit
+allen bisherigen Nullbefunden in diesem Feld. Methodische Lehre fuer
+kuenftige BLS-Anwendungen auf Roman-Daten: Bei kleinen, unregelmaessig
+abgetasteten Stichproben muss das Dauer-Gitter deutlich kleiner als
+die kuerzeste getestete Periode bleiben und "beste" Perioden nahe
+kleinen ganzzahligen Vielfachen der Abtastkadenz sind mit besonderer
+Vorsicht zu behandeln.
+
+Ergebnisdateien: `data/roman_bls_candidates_car166.csv`,
+`data/roman_bls_preview.png`.
+
 ## Technischer Hintergrund: Datenformat
 
 Roman liefert seine Daten im **ASDF**-Format (Advanced Scientific Data

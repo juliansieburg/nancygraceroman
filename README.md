@@ -562,6 +562,67 @@ Vorsicht zu behandeln.
 Ergebnisdateien: `data/roman_bls_candidates_car166.csv`,
 `data/roman_bls_preview.png`.
 
+## Schritt 10: Suche nach bewegten Objekten (Asteroiden/TNOs) in CAR 166
+
+Anlass: Eine virale Social-Media-Behauptung, ein LLM habe automatisiert
+128 unkatalogisierte bewegte Objekte (30 davon neue TNO-Kandidaten bis
+68 AU) in oeffentlichen Roman-Daten gefunden, mit "0 Falsch-Treffern"
+in 44 Minuten. Das wurde seriös nachgestellt -- mit der gleichen
+Grundidee, aber auf den eigenen, schon erschlossenen CAR-166-Daten und
+mit ehrlicher Bewertung des Ergebnisses.
+
+**Methode** (`scripts/10_moving_object_search.py`): Volle
+Quellendetektion (`detect_all_sources`, nicht nur die hellsten Sterne)
+in 12 Epochen von CAR 166 WFI01, Visit 2 (21.2h Basislinie -- die
+laengste verfuegbare innerhalb einer Nacht). Epoche 1 dient als
+"stehendes Feld"-Referenz; jede folgende Epoche wird dagegen gematcht
+(Toleranz 1.5"), nicht gematchte Quellen sind Kandidaten. Kandidaten
+werden ueber Epochen zu Tracks verkettet und nur akzeptiert, wenn sie
+**mindestens 4 Epochen** umfassen und sich mit einer **linearen**
+RA(t)/Dec(t)-Bewegung mit kleinem Residuum (<1") beschreiben lassen --
+noetig, weil dieses LMC-Feld selbst bei sehr hoher Detektionsschwelle
+(80 sigma) noch **~8000 Quellen pro Bild** enthaelt; eine einzelne
+unmatched Quelle allein waere in diesem Gedraenge bedeutungslos.
+
+**Ergebnis: 935 Roh-Tracks, davon 20 mit linearer Bewegung -- aber
+keiner ein glaubwuerdiger Asteroiden-/TNO-Kandidat.** Drei
+unabhaengige Gruende dagegen:
+
+1. **Physikalisch unplausible Entfernungen.** Die gemessenen
+   Winkelgeschwindigkeiten (0.09-0.86 "/h) ergeben ueber die grobe
+   Parallaxen-Faustregel fuer Objekte in Opposition (~3276/[rate in
+   "/Tag] AU) implizierte heliozentrische Entfernungen von **159 bis
+   1470 AU** -- der am weitesten bekannte TNO (Farfarout) liegt bei
+   ~132 AU. 20 gleichzeitige reale Objekte jenseits dieser Grenze
+   waeren mit allem bekannten Wissen ueber die Population des aeusseren
+   Sonnensystems unvereinbar.
+2. **Gemeinsamer Ursprung statt unabhaengiger Bewegungen.** Alle 20
+   Tracks liegen im selben, kleinen Himmelsausschnitt (dem WFI01-
+   Footprint) und haben aehnliche, sehr kleine Geschwindigkeiten --
+   das Muster einer gemeinsamen, leichten Astrometrie-/WCS-
+   Verschiebung zwischen einzelnen Aufnahmegruppen innerhalb des
+   21h-Visits (3 erkennbare Untergruppen in den Beobachtungs-IDs),
+   nicht 20 unabhaengiger Himmelskoerper.
+3. **Extreme Felddichte als Fehlerquelle.** Selbst nach Filterung
+   bleibt die Grundgesamtheit (ueber 1000 "Kandidaten" pro Einzelepoche
+   vor der Verkettung) so hoch, dass zufaellige Verkettungen zufaellig
+   linear erscheinender, aber tatsaechlich unabhaengiger Quellen in
+   diesem dichten Feld nicht auszuschliessen sind.
+
+**Fazit: Keine Bestaetigung bewegter Solar-System-Objekte in diesem
+Datensatz -- weder die behaupteten 128 Objekte noch irgendeine kleinere
+Zahl.** Die urspruengliche virale Behauptung (128 Funde, 0 Falsch-
+Treffer, automatisiert in 44 Minuten) laesst sich mit dieser seriösen
+Nachstellung nicht stuetzen; sie uebersieht vermutlich genau die hier
+sichtbaren Fallstricke (Felddichte, Astrometrie-Systematik, fehlende
+Entfernungs-Plausibilitaetspruefung). Eine echte Bestaetigung wuerde
+ohnehin eine Mehrfach-Nacht-Verknuepfung und einen Abgleich mit
+JPL-Horizons-/Minor-Planet-Center-Ephemeriden brauchen -- hier nicht
+versucht, da `ssd.jpl.nasa.gov`/`minorplanetcenter.net` nicht im
+Netzwerk-Allowlist dieser Umgebung freigegeben sind.
+
+Ergebnisdatei: `data/roman_moving_object_candidates_car166.csv`.
+
 ## Technischer Hintergrund: Datenformat
 
 Roman liefert seine Daten im **ASDF**-Format (Advanced Scientific Data

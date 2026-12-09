@@ -180,6 +180,38 @@ Hinweis auf periodische Helligkeitsaenderungen -- ein weiterer
 konsistenter Nullbefund, plus eine methodische Lehre (Vorsicht bei
 BLS-"Perioden" nahe kleinen Vielfachen der Abtastkadenz).
 
+## 9. Suche nach bewegten Objekten (Asteroiden/TNOs) in CAR 166
+
+Anlass: eine virale Social-Media-Behauptung, ein LLM habe automatisiert
+128 bewegte Objekte (30 neue TNOs bis 68 AU) in Roman-Daten gefunden,
+mit "0 Falsch-Treffern" in 44 Minuten. Seriös nachgestellt auf den
+eigenen CAR-166-Daten (WFI01, 12 Epochen, 21.2h Basislinie): volle
+Quellendetektion pro Epoche, Abgleich gegen ein "stehendes Feld" als
+Referenz, Verkettung nicht gematchter Quellen zu Tracks, nur akzeptiert
+bei >=4 Epochen und linearer Bewegung mit kleinem Residuum.
+
+- **935 Roh-Tracks, 20 mit sauberer linearer Bewegung -- aber keiner
+  ein glaubwuerdiger Fund.** Die implizierten heliozentrischen
+  Entfernungen (ueber die Parallaxen-Geschwindigkeit) liegen bei
+  **159 bis 1470 AU** -- weiter als der entfernteste bekannte TNO
+  (Farfarout, ~132 AU). 20 gleichzeitige reale Objekte in diesem
+  Bereich waeren mit der bekannten Population des aeusseren
+  Sonnensystems unvereinbar.
+- Alle 20 Tracks liegen im selben kleinen Himmelsausschnitt mit
+  aehnlichen, sehr kleinen Geschwindigkeiten -- das Muster einer
+  gemeinsamen Astrometrie-/WCS-Verschiebung zwischen Aufnahme-
+  Untergruppen des Visits, nicht unabhaengiger Himmelskoerper.
+- Das Feld ist extrem dicht (selbst bei sehr hoher Detektionsschwelle
+  noch ~8000 Quellen pro Bild) -- zufaellige Verkettungen sind auch
+  nach Filterung nicht ganz auszuschliessen.
+
+**Fazit: Keine Bestaetigung bewegter Solar-System-Objekte.** Die
+virale Behauptung (128 Funde, 0 Falsch-Treffer) laesst sich mit dieser
+ernsthaften Nachstellung nicht stuetzen -- sie uebersieht vermutlich
+genau die hier sichtbaren Fallstricke (Felddichte, Astrometrie-
+Systematik, keine Entfernungs-Plausibilitaetspruefung, keine
+Mehrfach-Nacht-/Ephemeriden-Bestaetigung).
+
 ## Gesamtfazit
 
 Die Pipeline ist auf allen getesteten Feldern, Detektoren und

@@ -98,10 +98,14 @@ zwei Antworten:
   von Entfaltungstests waren Boden-/Clean-Room-Tests, echte
   Inflight-Entfaltungen wurden nur per Telemetrie bestaetigt.
 - **Echte Instrumentenbilder gibt es, in zwei Unterordnern:**
-  - `nasa_pressebilder/`: 25 offizielle NASA/STScI-Release-Bilder
-    (Orionnebel, Abell 3128, galaktisches Zentrum, Dezember 2026) plus
-    ein Koronagraf-Testbild -- alle als "A Roman Space Telescope image
-    of ..." gekennzeichnet.
+  - `nasa_pressebilder/`: 48 offizielle NASA/STScI-Release-Bilder aus
+    allen sieben "First Images"-Releases (Orionnebel, Abell 3128,
+    galaktisches Zentrum, Carina-Nebel-Komplex, Grosse Magellansche
+    Wolke, Fornax A/NGC 1317, Dezember 2026) plus zwei
+    Koronagraf-Aufnahmen von Beta Carinae (Bodentest und echtes
+    Flugdaten-Video) -- alle als "A Roman Space Telescope image
+    of ..." gekennzeichnet. Dateien sind fortlaufend nach
+    Hinzufuegungsreihenfolge nummeriert (01-48, siehe `index.csv`).
   - `eigene_vorschaubilder/`: 21 selbst aus MAST-Rohdaten gerenderte
     Vorschaubilder (alle 18 CAR-166-Detektoren, 3 von 4 CAR-910-
     Detektoren). CAR-912 und CAR-167 waren fuer **jeden** getesteten

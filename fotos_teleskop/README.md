@@ -12,19 +12,24 @@ recherchiert, siehe Projektverlauf.)
 
 ### `nasa_pressebilder/` -- offizielle NASA/STScI-Release-Bilder
 
-25 offiziell von NASA veroeffentlichte Bilder aus den drei "First Images"-
-Releases vom Dezember 2026 (Orionnebel, Galaxienhaufen Abell 3128,
-galaktisches Zentrum der Milchstrasse) plus ein echtes Kamerabild des
-Roman-Koronagrafen bei einem Bodentest ("digging the dark hole").
+47 offiziell von NASA veroeffentlichte Bilder aus allen sieben "First
+Images"-Releases vom Dezember 2026 (Orionnebel, Galaxienhaufen Abell 3128,
+galaktisches Zentrum der Milchstrasse, Carina-Nebel-Komplex, Grosse
+Magellansche Wolke/LMC-Balken, Galaxienpaar Fornax A/NGC 1317) plus zwei
+Koronagraf-Aufnahmen des Sterns Beta Carinae: ein echtes Kamerabild eines
+Bodentests ("digging the dark hole", Laser-simulierter Stern) und ein
+echtes Flugdaten-Video aus dem Weltraum (Maskierung des realen Sterns
+Beta Carinae, kein Bodentest).
 
 Diese Bilder sind von NASA/STScI fuer die Oeffentlichkeit aufbereitet
 (Farbkompositierung, Kontraststreckung etc.), zeigen aber echte
 Instrumentendaten -- jedes Bild stammt aus den originalen Alt-Texten der
 NASA-Quellseiten explizit als "A Roman Space Telescope image of ..."
-gekennzeichnet. Quelle: `science.nasa.gov` (Artikeltext, drei Release-
+gekennzeichnet. Quelle: `science.nasa.gov` (Artikeltext, sieben Release-
 Artikel) und `assets.science.nasa.gov` (Bilddateien), sowie
-`images.nasa.gov` fuer das Koronagraf-Testbild. Siehe `index.csv` fuer
-Dateiname, Kategorie, Beschreibung und Quelllink pro Bild.
+`images.nasa.gov` fuer das Koronagraf-Testbild und `www.nasa.gov` fuer
+das Beta-Carinae-Flugvideo. Siehe `index.csv` fuer Dateiname, Kategorie,
+Beschreibung und Quelllink pro Bild.
 
 Hinweis zur Vollstaendigkeit: NASAs allgemeine Bild-Bibliothek
 (`images.nasa.gov`) katalogisiert diese Release-Bilder NICHT einzeln --
@@ -32,8 +37,9 @@ dort fanden sich zur Suchanfrage "Nancy Grace Roman Space Telescope"
 nur Hardware-/Presskonferenz-Fotos (siehe fruehere Version dieses
 Ordners) und ein einziges echtes Kamerabild (PIA26279). Die eigentlichen
 "First Images" mussten ueber die Artikelseiten auf `science.nasa.gov`
-gefunden werden. Es ist moeglich, dass NASA einzelne weitere Bilder noch
-nicht oder an anderer Stelle veroeffentlicht hat.
+gefunden werden (verlinkt von der zentralen NASA-Pressemitteilung). Es
+ist moeglich, dass NASA einzelne weitere Bilder noch nicht oder an
+anderer Stelle veroeffentlicht hat.
 
 ### `eigene_vorschaubilder/` -- selbst gerenderte Rohdaten-Vorschauen
 

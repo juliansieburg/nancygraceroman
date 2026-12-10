@@ -14,7 +14,9 @@ erweitert werden kann.
 
 Im Ordner [`fotos_teleskop/`](fotos_teleskop/) liegen Aufnahmen, die das
 Teleskop **selbst mit seinen Instrumenten gemacht hat** -- echte
-NASA/STScI-Release-Bilder (Orionnebel, Abell 3128, galaktisches Zentrum)
+NASA/STScI-Release-Bilder aus allen sieben "First Images"-Releases
+(Orionnebel, Abell 3128, galaktisches Zentrum, Carina-Nebel-Komplex,
+Grosse Magellansche Wolke, Fornax A/NGC 1317, Beta-Carinae-Koronagraf)
 sowie eigene, direkt aus den MAST-Rohdaten gerenderte Vorschaubilder.
 (Fotos *vom* Teleskop als Hardware -- Bau, Start, Integration -- gehoeren
 nicht hierher; eine Bordkamera, die Roman selbst im All zeigt, existiert

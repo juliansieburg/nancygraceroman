@@ -12,20 +12,21 @@ recherchiert, siehe Projektverlauf.)
 
 ### `nasa_pressebilder/` -- offizielle NASA/STScI-Release-Bilder
 
-47 offiziell von NASA veroeffentlichte Bilder aus allen sieben "First
-Images"-Releases vom Dezember 2026 (Orionnebel, Galaxienhaufen Abell 3128,
-galaktisches Zentrum der Milchstrasse, Carina-Nebel-Komplex, Grosse
-Magellansche Wolke/LMC-Balken, Galaxienpaar Fornax A/NGC 1317) plus zwei
-Koronagraf-Aufnahmen des Sterns Beta Carinae: ein echtes Kamerabild eines
-Bodentests ("digging the dark hole", Laser-simulierter Stern) und ein
-echtes Flugdaten-Video aus dem Weltraum (Maskierung des realen Sterns
-Beta Carinae, kein Bodentest).
+50 offiziell von NASA veroeffentlichte Dateien: 46 Bilder aus den sieben
+"First Images"-Releases vom Dezember 2026 (Orionnebel, Galaxienhaufen
+Abell 3128, galaktisches Zentrum der Milchstrasse, Carina-Nebel-Komplex,
+Grosse Magellansche Wolke/LMC-Balken, Galaxienpaar Fornax A/NGC 1317,
+Beta-Carinae-Koronagraf) plus vier weitere zum Koronagrafen: ein Kamerabild
+eines Bodentests (Nr. 26, "digging the dark hole", Laser-simulierter Stern),
+das Flugdaten-Video zu Beta Carinae (Nr. 48) und zwei Grafiken aus dem
+NASA-Blog vom 22. Dezember 2026 zum Stern 11 Ursae Minoris (Nr. 49 und 50).
 
 Diese Bilder sind von NASA/STScI fuer die Oeffentlichkeit aufbereitet
 (Farbkompositierung, Kontraststreckung etc.), zeigen aber echte
-Instrumentendaten -- jedes Bild stammt aus den originalen Alt-Texten der
-NASA-Quellseiten explizit als "A Roman Space Telescope image of ..."
-gekennzeichnet. Quelle: `science.nasa.gov` (Artikeltext, sieben Release-
+Instrumentendaten; viele sind in den Alt-Texten der NASA-Quellseiten
+ausdruecklich als "A Roman Space Telescope image of ..." gekennzeichnet,
+einige (etwa die Schaubilder Nr. 16 und 50) sind Erklaergrafiken aus
+Instrumentendaten. Quelle: `science.nasa.gov` (Artikeltext, sieben Release-
 Artikel) und `assets.science.nasa.gov` (Bilddateien), sowie
 `images.nasa.gov` fuer das Koronagraf-Testbild und `www.nasa.gov` fuer
 das Beta-Carinae-Flugvideo. Siehe `index.csv` fuer Dateiname, Kategorie,

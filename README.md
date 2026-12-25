@@ -625,6 +625,22 @@ Netzwerk-Allowlist dieser Umgebung freigegeben sind.
 
 Ergebnisdatei: `data/roman_moving_object_candidates_car166.csv`.
 
+## Schritt 11: Bewegte Objekte nahe der Ekliptik (Programm 1083)
+
+```bash
+python scripts/11_extract_p1083.py wfi01        # Quellenkataloge (98 Bilder)
+python scripts/12_link_p1083.py wfi01           # Spuren + Kontrollen
+python scripts/13_verify_p1083.py wfi01         # Doppelungen, Bildstapel
+python scripts/14_crossmatch_p1083.py wfi01     # Abgleich mit JPL SB-Ident
+python scripts/15_forced_check_p1083.py wfi01   # Nachmessung je Filter
+python scripts/16_slow_candidate_p1083.py       # Differenzbilder zu Nr. 13
+```
+
+Braucht zusaetzlich Netzzugriff auf `ssd-api.jpl.nasa.gov`. Skript 14 nutzt
+fest die Roman-Bahndaten vom 30. September 2026, Skript 16 ist auf Objekt
+13 dieses Laufs zugeschnitten. Ergebnisse, Einstufung und Einschraenkungen
+stehen in `ergebnisse.md`, Abschnitt 10.
+
 ## Technischer Hintergrund: Datenformat
 
 Roman liefert seine Daten im **ASDF**-Format (Advanced Scientific Data

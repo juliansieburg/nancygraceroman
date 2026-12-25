@@ -6,3 +6,4 @@ numpy
 matplotlib
 pandas
 photutils>=3.1
+scipy

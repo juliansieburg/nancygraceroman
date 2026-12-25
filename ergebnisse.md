@@ -215,6 +215,48 @@ genau die hier sichtbaren Fallstricke (Felddichte, Astrometrie-
 Systematik, keine Entfernungs-Plausibilitaetspruefung, keine
 Mehrfach-Nacht-/Ephemeriden-Bestaetigung).
 
+## 10. Bewegte Objekte nahe der Ekliptik (Programm 1083, Detektor WFI01)
+
+Feld bei RA 303,19 / Dec -19,97 (praktisch auf der Ekliptik), 98 Bilder
+in F146, F106 und F158 ueber 12 Stunden am 30. September 2026.
+
+**Kontrollen:** 100 von 100 kuenstlich eingesetzten Objekten wiedergefunden
+(Test der Verknuepfung, nicht der Quellenerkennung); mit vertauschten
+Aufnahmezeiten 0 Spuren; alle **6 bekannten Asteroiden**, die den Detektor
+in dieser Zeit kreuzten, gefunden (bis V 23,5, Abweichung unter 0,6").
+
+**Gefunden:** 23 Objekte, davon 6 bekannte: (125356) 2001 VW62,
+(174510) 2003 BR68, 2022 UQ134, (796440) 2009 UT192, (832050) 2010 AG142,
+(852216) 2008 SM62. Von den uebrigen (Nummern wie in
+`data/roman_p1083_crossmatch_wfi01.csv`), ohne Treffer bei JPL SB-Ident:
+
+| Einstufung | Nummern | Anzahl |
+|---|---|---|
+| in F106 und F158 nachgewiesen | 1, 3, 4, 5, 6, 10, 11 | 7 |
+| langsames Objekt, in F146, F106 und F158 nachgewiesen | 13 | 1 |
+| nur in einem Filter pruefbar (sonst ausserhalb des Detektors) | 12, 14, 16 (= 19), 22 | 4 |
+| schwach oder durchgefallen | 8, 18, 20, 21 | 4 |
+
+Geschwindigkeit und Richtung der schnelleren passen zu Hauptguertel-
+Asteroiden.
+
+**Nr. 13:** 0,78"/h westwaerts (RA 303,1329 / Dec -19,9574 bei MJD 61314,204).
+Im Differenzbild (Ortsfestes abgezogen) in allen drei Filtern als
+Punktquelle an der vorhergesagten Stelle (`data/roman_p1083_candidate13.png`).
+Die Bewegung passt zu einer kreisnahen Bahn bei rund 45 AE (Kuiperguertel),
+aber ebenso bei rund 8 AE (Zentaur nahe dem scheinbaren Umkehrpunkt).
+
+**Was das noch nicht ist:** keine bestaetigte Entdeckung. Aus einer Nacht
+folgt keine Bahn; JPL SB-Ident kennt nur Objekte mit Bahnloesung, die
+Einzelbeobachtungen des Minor Planet Center wurden nicht geprueft; die
+Astrometrie ist noch nicht auf Gaia bezogen; nichts wurde gemeldet.
+
+**Korrektur zu Abschnitt 9:** CAR 166 liegt 87 Grad von der Ekliptik
+entfernt, dort war ein Nullergebnis zu erwarten. Bewegte Objekte in
+Programm-1083-Daten sind entgegen meiner damaligen Skepsis gut auffindbar;
+die Zahlen des Tweets (30 neue TNOs, 0 Falsch-Treffer) sind damit weder
+belegt noch widerlegt. Die uebrigen 17 Detektoren sind noch nicht durchsucht.
+
 ## Gesamtfazit
 
 Die Pipeline ist auf allen getesteten Feldern, Detektoren und
@@ -233,3 +275,8 @@ Jeder dieser Punkte ist dokumentiert, nicht verschleiert -- die
 naechste sinnvolle Ausbaustufe waere eine laengere, echte
 GBTDS-Basislinie ab 2027, sobald das eigentliche Monitoring-Programm
 beginnt.
+
+**Nachtrag (Abschnitt 10):** Die Aussagen oben betreffen die Variabilitaets-
+und Transitsuche. Bei bewegten Objekten gibt es Funde: 6 bekannte und
+mehrere nicht zugeordnete Objekte, darunter ein Kandidat jenseits des
+Hauptguertels.

@@ -58,7 +58,9 @@ oeffentlichen Archiven nur noch von verifizierten Einsendern
 > The submission contains 3 candidate trans-Neptunian objects near the
 > ecliptic (AB about 23.8 to 24.5), each with 8 single-frame positions over
 > one night. Rates are about 0.8 arcsec/h. A fit to the curvature of the
-> apparent path suggests distances of roughly 42 to 48 au. None matched a
+> apparent path suggests distances of roughly 42 to 48 au (uncertainty about
+> 37 to 58 au; this method has not been tested on a known distant object).
+> None matched a
 > known object in JPL SB-Ident, and I found no matching tracklet in the ITF.
 >
 > The analysis software was written and run with AI assistance. Checks:

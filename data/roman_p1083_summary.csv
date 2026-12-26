@@ -1,9 +1,14 @@
 detektor,objekte,bekannt_auf_detektor,davon_gefunden,bekannt_gesamt,nicht_gefunden
 wfi01,23,6,6,6,
 wfi02,21,2,2,2,
+wfi03,23,4,3,3,(2020 BS153)
 wfi04,12,4,4,4,
 wfi05,15,2,2,2,
 wfi06,21,3,3,3,
 wfi07,21,2,2,2,
 wfi08,10,3,2,2,(2020 KO54)
 wfi09,22,2,2,2,
+wfi11,17,2,1,1,(2021 RB235)
+wfi12,23,6,6,6,
+wfi13,17,2,1,1,32271 (2000 PH4)
+wfi14,24,5,4,4,(2022 QE120)

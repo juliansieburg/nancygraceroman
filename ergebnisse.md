@@ -218,7 +218,8 @@ Mehrfach-Nacht-/Ephemeriden-Bestaetigung).
 ## 10. Bewegte Objekte nahe der Ekliptik (Programm 1083, Detektor WFI01)
 
 Feld bei RA 303,19 / Dec -19,97 (praktisch auf der Ekliptik), 98 Bilder
-in F146, F106 und F158 ueber 12 Stunden am 30. September 2026.
+in F146, F106 und F158 ueber 12 Stunden (30. September bis 1. Oktober 2026
+UTC).
 
 **Kontrollen:** 100 von 100 kuenstlich eingesetzten Objekten wiedergefunden
 (Test der Verknuepfung, nicht der Quellenerkennung); mit vertauschten
@@ -337,6 +338,11 @@ mitbewegten Stapel als Punktquelle
   keine Umlaufbahn. Nichts wurde gemeldet.
 - Nicht vermessen: 11/6 (nur F146/F106, keine messbare Position).
   Nicht untersucht: warum 8 bekannte Koerper fehlen.
+
+**Meldedateien:** `data/mpc/` enthaelt ADES-Dateien fuer die 11 gut
+eingegrenzten Objekte (lokal gegen `submit.xsd` geprueft, nichts verschickt)
+und `ANLEITUNG.md`. Positionen an (125356) gegen JPL geprueft: 0,2" oder
+besser.
 
 ## Gesamtfazit
 

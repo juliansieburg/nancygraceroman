@@ -641,6 +641,7 @@ python scripts/20_curvature_null_test_p1083.py  # Gegenprobe an Sternen
 python scripts/21_magnitude_p1083.py            # Helligkeiten der fernen Objekte
 python scripts/22_summary_p1083.py              # Zusammenfassung aller Detektoren
 python scripts/23_contact_sheet_p1083.py        # Bildtafel der fernen Objekte
+python scripts/24_mpc_report_p1083.py           # ADES-Meldedateien (verschickt nichts)
 ```
 
 Braucht zusaetzlich Netzzugriff auf `ssd-api.jpl.nasa.gov` und

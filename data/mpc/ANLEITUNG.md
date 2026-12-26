@@ -16,7 +16,8 @@ Namen im Format (`trkSub`): `R08000` = Detektor 08, Objekt 0.
 
 ## Vorher zu erledigen
 
-1. In beiden Dateien `X. NACHNAME` ersetzen (zweimal je Datei): Initialen wie
+1. In der Startdatei ist der Name schon eingetragen. In der grossen Datei
+   `X. NACHNAME` ersetzen (zweimal): Initialen wie
    im Ausweis, Leerzeichen, Nachname, z. B. `J. Muster`. Nur ASCII
    (ae statt ae-Umlaut). Keine E-Mail-Adresse in die Datei schreiben.
    Der Name wird mit den Daten oeffentlich.

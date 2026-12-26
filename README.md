@@ -634,9 +634,15 @@ python scripts/13_verify_p1083.py wfi01         # Doppelungen, Bildstapel
 python scripts/14_crossmatch_p1083.py wfi01     # Abgleich mit JPL SB-Ident
 python scripts/15_forced_check_p1083.py wfi01   # Nachmessung je Filter
 python scripts/16_slow_candidate_p1083.py       # Differenzbilder zu Nr. 13
+bash scripts/17_run_all_detectors_p1083.sh      # Schritte 11-15, Detektoren 2-18
+python scripts/18_distance_p1083.py             # Astrometrie und Entfernung
+python scripts/19_check_itf_p1083.py itf.txt.gz # Abgleich mit MPC-Einzelmeldungen
+python scripts/20_curvature_null_test_p1083.py  # Gegenprobe an Sternen
+python scripts/21_magnitude_p1083.py            # Helligkeit von Nr. 13
 ```
 
-Braucht zusaetzlich Netzzugriff auf `ssd-api.jpl.nasa.gov`. Skript 14 nutzt
+Braucht zusaetzlich Netzzugriff auf `ssd-api.jpl.nasa.gov` und
+`minorplanetcenter.net`. Skript 14 nutzt
 fest die Roman-Bahndaten vom 30. September 2026, Skript 16 ist auf Objekt
 13 dieses Laufs zugeschnitten. Ergebnisse, Einstufung und Einschraenkungen
 stehen in `ergebnisse.md`, Abschnitt 10.

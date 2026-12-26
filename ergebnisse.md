@@ -233,23 +233,37 @@ in dieser Zeit kreuzten, gefunden (bis V 23,5, Abweichung unter 0,6").
 | Einstufung | Nummern | Anzahl |
 |---|---|---|
 | in F106 und F158 nachgewiesen | 1, 3, 4, 5, 6, 10, 11 | 7 |
-| langsames Objekt, in F146, F106 und F158 nachgewiesen | 13 | 1 |
+| fernes Objekt (siehe unten) | 13 | 1 |
 | nur in einem Filter pruefbar (sonst ausserhalb des Detektors) | 12, 14, 16 (= 19), 22 | 4 |
 | schwach oder durchgefallen | 8, 18, 20, 21 | 4 |
 
 Geschwindigkeit und Richtung der schnelleren passen zu Hauptguertel-
 Asteroiden.
 
-**Nr. 13:** 0,78"/h westwaerts (RA 303,1329 / Dec -19,9574 bei MJD 61314,204).
-Im Differenzbild (Ortsfestes abgezogen) in allen drei Filtern als
-Punktquelle an der vorhergesagten Stelle (`data/roman_p1083_candidate13.png`).
-Die Bewegung passt zu einer kreisnahen Bahn bei rund 45 AE (Kuiperguertel),
-aber ebenso bei rund 8 AE (Zentaur nahe dem scheinbaren Umkehrpunkt).
+**Nr. 13 (Nachpruefungen):** 0,78"/h westwaerts (RA 303,1329 / Dec -19,9574
+bei MJD 61314,204).
 
-**Was das noch nicht ist:** keine bestaetigte Entdeckung. Aus einer Nacht
-folgt keine Bahn; JPL SB-Ident kennt nur Objekte mit Bahnloesung, die
-Einzelbeobachtungen des Minor Planet Center wurden nicht geprueft; die
-Astrometrie ist noch nicht auf Gaia bezogen; nichts wurde gemeldet.
+- In **allen 98 Bildern** einzeln vermessen (Differenzbild, an Gaia DR3
+  gebunden), Restfehler der Bahnanpassung 6 mas.
+- **Entfernung aus der Bahnkruemmung: 42,6 AE** (formal 38-47, vorsichtiger
+  35-54 AE aus dem Weglassen einzelner Zeitbloecke), also Kuiperguertel.
+  Die Loesung bei 8 AE ist ausgeschlossen. Annahme: kleine radiale
+  Geschwindigkeit (+-4 km/s aendert weniger als 1 AE).
+- Gegenprobe: 257 unbewegte schwache Sterne zeigen keine Kruemmung
+  (Ost 0,00 +- 0,15 mas/h^2), Objekt 13 zeigt 1,14 mas/h^2.
+- Helligkeit (AB): F146 24,7 / F106 24,7 / F158 24,9, also etwa die Farbe
+  von reflektiertem Sonnenlicht. Grob 50-100 km Durchmesser, je nach
+  unbekanntem Rueckstrahlvermoegen.
+- Kein Treffer bei JPL SB-Ident und keine passende Meldung in der Datei der
+  nicht zugeordneten Beobachtungen des Minor Planet Center (ITF, +-90 Tage).
+
+**Grenze der Entfernungsmethode:** An 6 bekannten, schnellen Asteroiden
+(Strichabbildungen) stimmt sie nur bei 3 innerhalb von 2 Sigma, im
+schlechtesten Fall um den Faktor 2,5 daneben. An einem bekannten fernen
+Objekt konnte sie nicht geprueft werden.
+
+**Was das noch nicht ist:** keine anerkannte Entdeckung. Eine Nacht ergibt
+keine Umlaufbahn; nichts wurde an das Minor Planet Center gemeldet.
 
 **Korrektur zu Abschnitt 9:** CAR 166 liegt 87 Grad von der Ekliptik
 entfernt, dort war ein Nullergebnis zu erwarten. Bewegte Objekte in

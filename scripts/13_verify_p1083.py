@@ -97,7 +97,8 @@ def main() -> None:
     for obs_id, items in wanted.items():
         path = WORK / f"{obs_id}_cal.asdf"
         try:
-            for attempt in range(3):
+            status, msg = ("COMPLETE", None) if path.exists() else ("ERROR", None)
+            for attempt in range(0 if path.exists() else 3):
                 try:
                     status, msg, _ = MastMissions(mission="roman").download_file(path.name, local_path=str(path))
                     if status == "COMPLETE":
@@ -130,7 +131,7 @@ def main() -> None:
                     if HALF <= x < 4088 - HALF and HALF <= y < 4088 - HALF:
                         store[obj].append(data[y - HALF : y + HALF + 1, x - HALF : x + HALF + 1].copy())
         finally:
-            if path.exists():
+            if path.exists() and not os.environ.get("KEEP_FRAMES"):
                 os.remove(path)
 
     snr = []
@@ -138,13 +139,16 @@ def main() -> None:
     r = np.hypot(xx, yy)
     fig, axes = plt.subplots(len(rows), 2, figsize=(4, 2 * len(rows)), squeeze=False)
     for obj in range(len(rows)):
-        images = [np.nanmedian(s, axis=0) for s in (moving[obj], fixed[obj])]
+        # Ein Stapel bleibt leer, wenn die Position ausserhalb des Detektors liegt.
+        empty = np.full((2 * HALF + 1, 2 * HALF + 1), np.nan)
+        images = [np.nanmedian(s, axis=0) if s else empty for s in (moving[obj], fixed[obj])]
         ring = images[0][(r > 12) & (r <= HALF)]
         noise = 1.4826 * np.nanmedian(np.abs(ring - np.nanmedian(ring)))
+        noise = noise if np.isfinite(noise) and noise > 0 else 1.0
         core = images[0][r <= 3] - np.nanmedian(ring)
         snr.append(np.nansum(core) / (noise * np.sqrt(core.size)))
         for ax_, image, label in zip(axes[obj], images, ("mitbewegt", "feststehend")):
-            ax_.imshow(image, origin="lower", cmap="gray", vmin=-2 * noise, vmax=max(10 * noise, np.nanpercentile(images[0], 99)))
+            ax_.imshow(image, origin="lower", cmap="gray", vmin=-2 * noise, vmax=max(10 * noise, np.nan_to_num(np.nanpercentile(images[0], 99))))
             ax_.set_title(f"#{obj} {label}", fontsize=8)
             ax_.axis("off")
     table["stack_snr"] = snr

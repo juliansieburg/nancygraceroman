@@ -47,15 +47,25 @@ def register(frames: list[pd.DataFrame]) -> None:
     ref = ref[ref.elongation < 1.5]
     xy = ref[["x_as", "y_as"]].to_numpy()
     tree = cKDTree(xy)
-    for f in frames[1:]:
+    bad = []
+    for i, f in enumerate(frames[1:], start=1):
         bright = f.nlargest(1500, "flux")[["x_as", "y_as"]].to_numpy()
         dist, idx = tree.query(bright, distance_upper_bound=1.0)
         ok = np.isfinite(dist)
         if ok.sum() < 50:
-            raise RuntimeError("Zu wenige gemeinsame Sterne fuer die Registrierung")
+            print(f"Bild bei MJD {f.mjd.iloc[0]:.4f} ausgelassen: nur {ok.sum()} gemeinsame Sterne", flush=True)
+            bad.append(i)
+            continue
         shift = np.median(bright[ok] - xy[idx[ok]], axis=0)
         f["x_as"] -= shift[0]
         f["y_as"] -= shift[1]
+    # Einzelne fehlausgerichtete Bilder weglassen; viele davon waeren ein echter Fehler.
+    if len(bad) > 5:
+        raise RuntimeError("Zu viele Bilder ohne gemeinsame Sterne")
+    for i in reversed(bad):
+        del frames[i]
+    for i, f in enumerate(frames):
+        f["frame"] = i
 
 
 def remove_static(frames: list[pd.DataFrame]) -> list[pd.DataFrame]:

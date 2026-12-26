@@ -271,6 +271,36 @@ Programm-1083-Daten sind entgegen meiner damaligen Skepsis gut auffindbar;
 die Zahlen des Tweets (30 neue TNOs, 0 Falsch-Treffer) sind damit weder
 belegt noch widerlegt. Die uebrigen 17 Detektoren sind noch nicht durchsucht.
 
+## 11. Ferne Objekte jenseits von Neptun (Zwischenstand, Detektoren 1, 2, 4-9)
+
+| Det/Nr | RA / Dec (Grad) | MJD | "/h / Richtung (Grad) | Bilder | Entfernung AE | Bereich AE | AB (F158) |
+|---|---|---|---|---|---|---|---|
+| 08/0 | 303.4312 / -19.9938 | 61313.982 | 0.83 / 256 | 97 | 47 | 44-51 | 23.8 |
+| 07/0 | 303.4438 / -20.1566 | 61314.005 | 0.83 / 257 | 101 | 48 | 41-58 | 24.5 |
+| 07/16 | 303.5043 / -20.1090 | 61314.219 | 0.81 / 255 | 82 | 42 | 40-43 | 24.5 |
+| 01/13 | 303.1329 / -19.9574 | 61314.204 | 0.78 / 258 | 98 | 43 | 35-54 | 24.8 |
+| 09/1 | 303.4716 / -19.8175 | 61314.100 | 0.80 / 258 | 80 | 47 | 41-55 | 25.4 |
+| 05/0 | 303.3548 / -19.8949 | 61314.007 | 0.82 / 256 | 85 | 42 | 28-82 | 26.0 |
+| 05/1 | 303.4075 / -19.9209 | 61313.970 | 0.97 / 250 | 60 | 42 | 30-69 | 26.4 |
+| 02/20 | 303.1552 / -19.8284 | 61314.188 | 0.79 / 258 | 20 | (unsicher) | nicht eingrenzbar | 26.7 |
+| 07/12 | 303.4728 / -20.1474 | 61313.948 | 0.82 / 247 | 28 | (unsicher) | nicht eingrenzbar | 26.8 |
+
+**Sieben Objekte sind gut vermessen** und liegen alle bei 41-48 AE
+(Kuiperguertel). Zwei weitere (wenige Bilder) sind unsicher.
+
+- Entfernung aus der Bahnkruemmung, Bereich aus dem Weglassen einzelner
+  Zeitbloecke (2 Sigma). Die Bewegung von rund 0,8"/h allein passt ebenfalls
+  zu 40-45 AE auf kreisnaher Bahn; beides ist voneinander unabhaengig.
+- Gegenprobe (`data/roman_p1083_curvature_test.csv`): Alle Objekte zeigen in
+  Ost-Richtung eine Kruemmung um 1 mas/h^2 (das schwache auf Detektor 2:
+  1,8), unbewegte Sterne daneben etwa 0 (Streuung 0,15-0,37).
+- Kein Treffer bei JPL SB-Ident. **Vorbehalt:** Fuer ferne Objekte mit sehr
+  unsicherer Bahn (z. B. 2020 KO54, Bogen 28 Tage) ist die vorhergesagte
+  Position wertlos; einzelne Funde koennten solche alten Objekte sein.
+- Die ITF-Suche des Minor Planet Center wurde nur fuer Nr. 01/13 gemacht.
+- Keine anerkannten Entdeckungen, nichts gemeldet. Weitere langsame Spuren
+  (z. B. 06/11) sind noch nicht vermessen.
+
 ## Gesamtfazit
 
 Die Pipeline ist auf allen getesteten Feldern, Detektoren und

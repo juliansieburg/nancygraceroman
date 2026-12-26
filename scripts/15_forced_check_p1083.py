@@ -29,6 +29,8 @@ HALF, PER_FILTER, EXPTIME_H = 40, 16, 294.11 / 3600
 
 def fetch(obs_id: str) -> Path | None:
     path = WORK / f"{obs_id}_cal.asdf"
+    if path.exists():
+        return path
     for _ in range(3):
         try:
             status, _, _ = MastMissions(mission="roman").download_file(path.name, local_path=str(path))
@@ -81,7 +83,8 @@ def main() -> None:
             dm = open_roman_asdf(path)
             data = np.array(dm.data, dtype=np.float32)
         finally:
-            os.remove(path)
+            if not os.environ.get("KEEP_FRAMES"):
+                os.remove(path)
         data -= np.nanmedian(data)
         cat = pd.read_csv(WORK / f"{row.obs_id}.csv")
         u, v = (cat.ra - ra0) * cosd * 3600, (cat.dec - dec0) * 3600

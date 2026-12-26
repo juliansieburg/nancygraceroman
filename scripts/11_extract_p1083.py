@@ -26,7 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OBS_CSV = ROOT / "data" / "roman_public_observations_full.csv"
 WORK = ROOT / "downloads" / "p1083"
 DETECTOR = sys.argv[1] if len(sys.argv) > 1 else "wfi01"
-FIELD_RA, FIELD_DEC = 303.19, -19.97
+# Die drei Visits (F146, F106, F158) auf dieses Feld.
+VISITS = tuple(f"r010830100{n}001001001_" for n in (1, 2, 3))
+KEEP = bool(os.environ.get("KEEP_FRAMES"))  # Rohbilder fuer die Pruefschritte behalten
 THRESHOLD_SIGMA = 3.0
 MIN_PIXELS = 7
 
@@ -34,8 +36,7 @@ MIN_PIXELS = 7
 def frames() -> pd.DataFrame:
     df = pd.read_csv(OBS_CSV, low_memory=False)
     df = df[(df.proposal_id == 1083) & df.obs_id.str.contains(f"_{DETECTOR}_")]
-    near = (abs(df.s_ra - FIELD_RA) < 0.3) & (abs(df.s_dec - FIELD_DEC) < 0.3)
-    return df[near].sort_values("t_min")[["obs_id", "filters", "t_min", "t_exptime"]]
+    return df[df.obs_id.str.startswith(VISITS)].sort_values("t_min")[["obs_id", "filters", "t_min", "t_exptime"]]
 
 
 def extract(obs_id: str, filt: str, mjd: float, exptime: float) -> str:
@@ -79,7 +80,7 @@ def extract(obs_id: str, filt: str, mjd: float, exptime: float) -> str:
     except Exception as exc:  # noqa: BLE001
         return f"{obs_id}: FEHLER {type(exc).__name__}: {exc}"
     finally:
-        if path.exists():
+        if path.exists() and not KEEP:
             os.remove(path)
 
 
@@ -87,7 +88,7 @@ def main() -> None:
     WORK.mkdir(parents=True, exist_ok=True)
     todo = frames()
     print(f"{len(todo)} Bilder ({DETECTOR})", flush=True)
-    with ProcessPoolExecutor(max_workers=3) as pool:
+    with ProcessPoolExecutor(max_workers=int(os.environ.get("WORKERS", 3))) as pool:
         jobs = [pool.submit(extract, *row) for row in todo.itertuples(index=False)]
         for job in as_completed(jobs):
             print(job.result(), flush=True)

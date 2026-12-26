@@ -370,6 +370,8 @@ def main() -> None:
     for num, (_, _, n, rms) in gaia.items():
         print(f"Gaia {DET} #{num}: {n} Sterne, rms {rms * 1000:.1f} mas")
     positions = measure(objects, setup, results, gaia)
+    if positions.empty:
+        sys.exit("Keine messbaren Positionen (Objekt am Detektorrand oder zu wenige Referenzsterne).")
     positions.to_csv(OUT_POS, index=False)
     names = targets()
 

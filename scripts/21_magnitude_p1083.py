@@ -25,6 +25,8 @@ rows = []
 dist = {p.stem[-5:]: pd.read_csv(p) for p in Path("data").glob("roman_p1083_distance_fit_wfi??.csv")}
 for cache in sorted(work.glob("astrometry_cache_wfi*.pkl")):
     det = cache.name.split("_")[2]
+    if det not in dist:  # keine messbare Position
+        continue
     objects, setup, results = pickle.load(open(cache, "rb"))
     d = dist[det]
     wanted = [n for n in setup if n in set(d[d.name.isna() & (d.dist_au > 15)].object)]

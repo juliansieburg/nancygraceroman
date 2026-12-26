@@ -638,14 +638,16 @@ bash scripts/17_run_all_detectors_p1083.sh      # Schritte 11-15, Detektoren 2-1
 python scripts/18_distance_p1083.py             # Astrometrie und Entfernung
 python scripts/19_check_itf_p1083.py itf.txt.gz # Abgleich mit MPC-Einzelmeldungen
 python scripts/20_curvature_null_test_p1083.py  # Gegenprobe an Sternen
-python scripts/21_magnitude_p1083.py            # Helligkeit von Nr. 13
+python scripts/21_magnitude_p1083.py            # Helligkeiten der fernen Objekte
+python scripts/22_summary_p1083.py              # Zusammenfassung aller Detektoren
+python scripts/23_contact_sheet_p1083.py        # Bildtafel der fernen Objekte
 ```
 
 Braucht zusaetzlich Netzzugriff auf `ssd-api.jpl.nasa.gov` und
 `minorplanetcenter.net`. Skript 14 nutzt
 fest die Roman-Bahndaten vom 30. September 2026, Skript 16 ist auf Objekt
 13 dieses Laufs zugeschnitten. Ergebnisse, Einstufung und Einschraenkungen
-stehen in `ergebnisse.md`, Abschnitt 10.
+stehen in `ergebnisse.md`, Abschnitte 10 und 11.
 
 ## Technischer Hintergrund: Datenformat
 

@@ -268,38 +268,75 @@ keine Umlaufbahn; nichts wurde an das Minor Planet Center gemeldet.
 **Korrektur zu Abschnitt 9:** CAR 166 liegt 87 Grad von der Ekliptik
 entfernt, dort war ein Nullergebnis zu erwarten. Bewegte Objekte in
 Programm-1083-Daten sind entgegen meiner damaligen Skepsis gut auffindbar;
-die Zahlen des Tweets (30 neue TNOs, 0 Falsch-Treffer) sind damit weder
-belegt noch widerlegt. Die uebrigen 17 Detektoren sind noch nicht durchsucht.
+die Groessenordnung der im Tweet genannten rund 30 neuen fernen Objekte ist
+nach Abschnitt 11 plausibel.
 
-## 11. Ferne Objekte jenseits von Neptun (Zwischenstand, Detektoren 1, 2, 4-9)
+## 11. Ferne Objekte jenseits von Neptun (alle 18 Detektoren)
 
-| Det/Nr | RA / Dec (Grad) | MJD | "/h / Richtung (Grad) | Bilder | Entfernung AE | Bereich AE | AB (F158) |
+**Suche insgesamt:** 334 bewegte Spuren; 52 von 60 bekannten Kleinkoerpern,
+die ueber die Detektoren zogen, wiedergefunden; kuenstliche Testobjekte auf
+jedem Detektor zu 100 % (Test der Verknuepfung); bei vertauschten Zeiten auf
+17 Detektoren keine, auf einem eine Spur. 271 Spuren ohne Katalogtreffer
+(103 in F106 und F158, 142 in einem Filter, 26 in keinem; die letzten sind
+zweifelhaft).
+
+**24 langsame Objekte** sind einzeln vermessen. Alle erscheinen im
+mitbewegten Stapel als Punktquelle
+(`data/roman_p1083_distant_objects.png`).
+
+### 11 mit gut eingegrenzter Entfernung
+
+| Det/Nr | RA / Dec (Grad) | MJD | "/h / Richtung | Bilder | AE | Bereich AE | AB (F158) |
 |---|---|---|---|---|---|---|---|
 | 08/0 | 303.4312 / -19.9938 | 61313.982 | 0.83 / 256 | 97 | 47 | 44-51 | 23.8 |
+| 14/1 | 302.9298 / -19.8118 | 61314.002 | 0.81 / 256 | 94 | 42 | 37-47 | 24.0 |
 | 07/0 | 303.4438 / -20.1566 | 61314.005 | 0.83 / 257 | 101 | 48 | 41-58 | 24.5 |
 | 07/16 | 303.5043 / -20.1090 | 61314.219 | 0.81 / 255 | 82 | 42 | 40-43 | 24.5 |
 | 01/13 | 303.1329 / -19.9574 | 61314.204 | 0.78 / 258 | 98 | 43 | 35-54 | 24.8 |
+| 03/3 | 303.1794 / -19.6659 | 61314.181 | 0.82 / 255 | 98 | 44 | 33-64 | 25.0 |
 | 09/1 | 303.4716 / -19.8175 | 61314.100 | 0.80 / 258 | 80 | 47 | 41-55 | 25.4 |
+| 15/0 | 302.9477 / -19.6326 | 61313.995 | 0.83 / 253 | 99 | 38 | 29-54 | 25.6 |
+| 14/0 | 302.9368 / -19.8327 | 61314.091 | 0.58 / 257 | 92 | 64 | 49-91 | 25.8 |
+| 15/1 | 302.9612 / -19.6362 | 61313.961 | 0.80 / 256 | 69 | 61 | 46-88 | 26.3 |
+| 03/1 | 303.2292 / -19.7408 | 61313.995 | 0.80 / 256 | 72 | 42 | 35-50 | 26.3 |
+
+### 13 mit nur grob bestimmter Entfernung
+
+| Det/Nr | RA / Dec (Grad) | MJD | "/h / Richtung | Bilder | AE | Bereich AE | AB (F158) |
+|---|---|---|---|---|---|---|---|
+| 17/0 | 302.7511 / -19.8297 | 61314.134 | 0.78 / 257 | 97 | 37 | 26-63 | 24.7 |
+| 16/6 | 302.7638 / -19.9866 | 61313.910 | 0.78 / 260 | 92 | 40 | 29-68 | 25.5 |
 | 05/0 | 303.3548 / -19.8949 | 61314.007 | 0.82 / 256 | 85 | 42 | 28-82 | 26.0 |
+| 10/1 | 303.0746 / -19.9667 | 61313.928 | 0.83 / 256 | 91 | 39 | 22-217 | 26.1 |
+| 18/6 | 302.8568 / -19.6837 | 61314.154 | 0.71 / 252 | 57 | 64 | 44-118 | 26.4 |
 | 05/1 | 303.4075 / -19.9209 | 61313.970 | 0.97 / 250 | 60 | 42 | 30-69 | 26.4 |
-| 02/20 | 303.1552 / -19.8284 | 61314.188 | 0.79 / 258 | 20 | (unsicher) | nicht eingrenzbar | 26.7 |
-| 07/12 | 303.4728 / -20.1474 | 61313.948 | 0.82 / 247 | 28 | (unsicher) | nicht eingrenzbar | 26.8 |
+| 12/19 | 303.0591 / -19.6365 | 61313.987 | 0.79 / 254 | 20 | 71 | ab 22 | 26.6 |
+| 06/11 | 303.3496 / -19.7513 | 61313.941 | 0.94 / 266 | 25 | 52 | ab 23 | 26.7 |
+| 02/20 | 303.1552 / -19.8284 | 61314.188 | 0.79 / 258 | 20 | 24 | ab 9 | 26.7 |
+| 10/8 | 303.0676 / -19.9282 | 61314.188 | 0.81 / 256 | 55 | 33 | 19-116 | 26.7 |
+| 03/18 | 303.2519 / -19.7147 | 61313.765 | 0.83 / 255 | 28 | 44 | 30-84 | 26.8 |
+| 07/12 | 303.4728 / -20.1474 | 61313.948 | 0.82 / 247 | 28 | 43 | 24-198 | 26.8 |
+| 03/10 | 303.2051 / -19.7371 | 61313.919 | 0.92 / 247 | 30 | 62 | 38-179 | 27.0 |
 
-**Sieben Objekte sind gut vermessen** und liegen alle bei 41-48 AE
-(Kuiperguertel). Zwei weitere (wenige Bilder) sind unsicher.
+### Pruefungen und Grenzen
 
-- Entfernung aus der Bahnkruemmung, Bereich aus dem Weglassen einzelner
-  Zeitbloecke (2 Sigma). Die Bewegung von rund 0,8"/h allein passt ebenfalls
-  zu 40-45 AE auf kreisnaher Bahn; beides ist voneinander unabhaengig.
-- Gegenprobe (`data/roman_p1083_curvature_test.csv`): Alle Objekte zeigen in
-  Ost-Richtung eine Kruemmung um 1 mas/h^2 (das schwache auf Detektor 2:
-  1,8), unbewegte Sterne daneben etwa 0 (Streuung 0,15-0,37).
-- Kein Treffer bei JPL SB-Ident. **Vorbehalt:** Fuer ferne Objekte mit sehr
-  unsicherer Bahn (z. B. 2020 KO54, Bogen 28 Tage) ist die vorhergesagte
-  Position wertlos; einzelne Funde koennten solche alten Objekte sein.
-- Die ITF-Suche des Minor Planet Center wurde nur fuer Nr. 01/13 gemacht.
-- Keine anerkannten Entdeckungen, nichts gemeldet. Weitere langsame Spuren
-  (z. B. 06/11) sind noch nicht vermessen.
+- Entfernung aus der Bahnkruemmung; Bereich aus dem Weglassen einzelner
+  Zeitbloecke (2 Sigma). Annahme: kleine radiale Geschwindigkeit.
+- Die Methode ist an keinem bekannten fernen Objekt geprueft; bei schnellen
+  Asteroiden lag sie bei der Haelfte ausserhalb ihrer Fehlergrenzen.
+- Gegenprobe (`data/roman_p1083_curvature_test.csv`): unbewegte Sterne
+  zeigen keine Kruemmung, die Objekte fast alle rund 1 mas/h^2 in
+  Ost-Richtung. Je Objekt sind das 2 bis 9 Sigma.
+- Minor Planet Center, nicht zugeordnete Meldungen
+  (`data/roman_p1083_itf_check.csv`): innerhalb +-10 Tagen nichts in der Naehe;
+  ueber +-90 Tage nur so viele lose Treffer (10'), wie zufaellig zu erwarten.
+- Kein Treffer bei JPL SB-Ident. Objekte mit sehr unsicherer alter Bahn
+  (z. B. 2020 KO54) kann dieser Abgleich nicht wiedererkennen.
+- Grobe Groesse bei unbekanntem Rueckstrahlvermoegen: etwa 30 bis 200 km.
+- **Es sind Kandidaten, keine anerkannten Entdeckungen.** Eine Nacht ergibt
+  keine Umlaufbahn. Nichts wurde gemeldet.
+- Nicht vermessen: 11/6 (nur F146/F106, keine messbare Position).
+  Nicht untersucht: warum 8 bekannte Koerper fehlen.
 
 ## Gesamtfazit
 
@@ -320,7 +357,6 @@ naechste sinnvolle Ausbaustufe waere eine laengere, echte
 GBTDS-Basislinie ab 2027, sobald das eigentliche Monitoring-Programm
 beginnt.
 
-**Nachtrag (Abschnitt 10):** Die Aussagen oben betreffen die Variabilitaets-
-und Transitsuche. Bei bewegten Objekten gibt es Funde: 6 bekannte und
-mehrere nicht zugeordnete Objekte, darunter ein Kandidat jenseits des
-Hauptguertels.
+**Nachtrag (Abschnitte 10 und 11):** Die Aussagen oben betreffen die
+Variabilitaets- und Transitsuche. Bei bewegten Objekten gibt es Funde:
+bekannte Asteroiden und zahlreiche Kandidaten jenseits von Neptun.

@@ -1,9 +1,9 @@
 block,det,star,klasse,hinweis,gegenprobe
-1,wfi08,28,Bedeckung,Sternsystem mit Bedeckungen,
-2,wfi15,2683,Bedeckung,Sternsystem mit Bedeckungen,
-2,wfi14,4290,Bedeckung,"Kontaktsystem, Periode 5,6 h",
+1,wfi08,28,Bedeckung,Sternsystem mit Bedeckungen,"bestaetigt, Aenderung sitzt auf dem Stern"
+2,wfi15,2683,Bedeckung,Sternsystem mit Bedeckungen,"bestaetigt, Aenderung sitzt auf dem Stern"
+2,wfi14,4290,Bedeckung,"Kontaktsystem, Periode 5,6 h","bestaetigt, Aenderung sitzt auf dem Stern"
 2,wfi14,4372,Bedeckung,Sternsystem mit Bedeckungen,
-1,wfi02,2213,Bedeckung,Sternsystem mit Bedeckungen,
+1,wfi02,2213,Bedeckung,Sternsystem mit Bedeckungen,"bestaetigt, Aenderung sitzt auf dem Stern"
 1,wfi06,2460,Echo eines hellen Veraenderlichen,"Licht eines bekannten, meist gesaettigten Nachbarn",
 2,wfi14,1445,"pulsierend, bekannt","SX-Phe-Stern laut VSX, Periode bestaetigt",
 2,wfi14,595,"pulsierend, bekannt","SX-Phe-Stern laut VSX, Periode bestaetigt",
@@ -11,7 +11,7 @@ block,det,star,klasse,hinweis,gegenprobe
 2,wfi09,352,"pulsierend, neu","kurze Periode, in keinem abgefragten Katalog","bestaetigt, Aenderung sitzt auf dem Stern"
 2,wfi14,172,"pulsierend, bekannt","SX-Phe-Stern laut VSX, Periode bestaetigt",
 2,wfi14,14698,Echo eines hellen Veraenderlichen,"Licht eines bekannten, meist gesaettigten Nachbarn",
-1,wfi03,3632,Bedeckung,Sternsystem mit Bedeckungen,
+1,wfi03,3632,Bedeckung,Sternsystem mit Bedeckungen,"bestaetigt, Aenderung sitzt auf dem Stern"
 2,wfi14,9038,Echo eines hellen Veraenderlichen,"Licht eines bekannten, meist gesaettigten Nachbarn",
 1,wfi06,2163,Echo eines hellen Veraenderlichen,"Licht eines bekannten, meist gesaettigten Nachbarn",
 2,wfi18,1950,schwach oder unklar,,
@@ -20,16 +20,16 @@ block,det,star,klasse,hinweis,gegenprobe
 1,wfi06,1532,Echo eines hellen Veraenderlichen,"Licht eines bekannten, meist gesaettigten Nachbarn",
 1,wfi16,547,Messfehler,"Beugungsstrahl, gesaettigter Nachbar oder defekte Pixel",
 1,wfi02,10155,Echo eines hellen Veraenderlichen,"Licht eines bekannten, meist gesaettigten Nachbarn",
-1,wfi15,24,Bedeckung,Sternsystem mit Bedeckungen,
-2,wfi11,5420,Bedeckung,Sternsystem mit Bedeckungen,
+1,wfi15,24,Bedeckung,Sternsystem mit Bedeckungen,"bestaetigt, Aenderung sitzt auf dem Stern"
+2,wfi11,5420,Bedeckung,Sternsystem mit Bedeckungen,"bestaetigt, Aenderung sitzt auf dem Stern"
 1,wfi13,1430,Messfehler,"Beugungsstrahl, gesaettigter Nachbar oder defekte Pixel",
-2,wfi18,3572,Bedeckung,Sternsystem mit Bedeckungen,
-1,wfi11,1477,Bedeckung,Sternsystem mit Bedeckungen,
+2,wfi18,3572,Bedeckung,Sternsystem mit Bedeckungen,"bestaetigt, Aenderung sitzt auf dem Stern"
+1,wfi11,1477,Bedeckung,Sternsystem mit Bedeckungen,"bestaetigt, Aenderung sitzt auf dem Stern"
 2,wfi10,21,"pulsierend, neu","kurze Periode, in keinem abgefragten Katalog","bestaetigt, Aenderung sitzt auf dem Stern"
 1,wfi02,7687,schwach oder unklar,,
 2,wfi15,13370,Bedeckung,"Bedeckung alle 1,66 h, 30 %","bestaetigt, Aenderung sitzt auf dem Stern"
 1,wfi02,4940,schwach oder unklar,,
-2,wfi17,1564,Bedeckung,Sternsystem mit Bedeckungen,
+2,wfi17,1564,Bedeckung,Sternsystem mit Bedeckungen,"bestaetigt, Aenderung sitzt auf dem Stern"
 2,wfi15,546,schwach oder unklar,,
 1,wfi03,5612,schwach oder unklar,,
 1,wfi02,3550,Bedeckung,"ungleiche Minima (4 % und 2,5 %)","bestaetigt, Aenderung sitzt auf dem Stern"

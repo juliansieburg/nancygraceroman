@@ -376,7 +376,7 @@ am Rand. Heller, gesaettigter Sterne fehlen darin.
 | RA | Dec | was |
 |---|---|---|
 | 250.3724 | +36.4680 | Doppelstern in Beruehrung, Periode 5,6 h, in beiden Bloecken |
-| 250.4497 | +36.4364 | Bedeckungssystem, Minima 4 % und 2,5 %, Periode rund 9,4 h |
+| 250.4497 | +36.4364 | Bedeckungssystem, Minima rund 5 % und 3 %, Periode 9,54 h |
 | 250.3280 | +36.5231 | Bedeckung alle 1,66 h, 30 % tief |
 | 250.9333 | +36.8563 | pulsierend, 1,08 h, Schwankung rund +-5 % |
 | 250.6286 | +36.3949 | pulsierend, 0,96 h, rund +-1 % |
@@ -420,6 +420,10 @@ eingesetzte Durchgaenge von 1,5 h wurden so wiedergefunden:
 
 Erdgrosse Planeten sind damit ausser Reichweite, und ein Nullergebnis sagt
 nur etwas ueber grosse, kurzperiodische Begleiter an hellen Sternen.
+
+Nachtrag: Inzwischen sind alle 18 katalogfremden Quellen mit allen Bildern
+bestaetigt (nicht nur 8). Beschreibung in `entdeckungen.md`, Entwurf fuer die
+VSX-Meldung in `data/vsx/ANTRAG.md`.
 
 ## Gesamtfazit
 

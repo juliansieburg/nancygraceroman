@@ -154,9 +154,9 @@ def analyse(t, r, sigma):
     return out
 
 
-def inject(t, r, sigma, med, n=400):
+def inject(t, r, sigma, badfrac, n=200):
     """Kuenstliche Transits (1,5 h, 2 % und 1 % tief) und wie oft sie gefunden werden."""
-    usable = np.nonzero(np.isfinite(sigma) & (sigma < 0.05))[0]
+    usable = np.nonzero(np.isfinite(sigma) & (sigma < 0.05) & (badfrac < 0.05))[0]
     rows = []
     for depth in (0.01, 0.02, 0.05):
         pick = RNG.choice(usable, min(n, usable.size), replace=False)
@@ -180,10 +180,10 @@ def main() -> None:
         res = analyse(t, r, sigma)
         frame = pd.DataFrame({
             "block": block, "det": det, "star": np.arange(med.size), "ra": d["ra"], "dec": d["dec"],
-            "x": d["x"], "y": d["y"], "flux": med, "sigma": sigma, "point": point, "typical": typical, **res,
+            "x": d["x"], "y": d["y"], "badfrac": d["badfrac"], "flux": med, "sigma": sigma, "point": point, "typical": typical, **res,
         })
         stats.append(frame[np.isfinite(frame.flux) & (frame.sigma > 0)])
-        injected += inject(t, r, sigma, med)
+        injected += inject(t, r, sigma, d["badfrac"])
         print(path.stem, "fertig", flush=True)
     pd.concat(stats).to_csv(WORK / "stats.csv", index=False, float_format="%.7g")
     inj = pd.DataFrame(injected)

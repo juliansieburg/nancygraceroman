@@ -664,6 +664,7 @@ python scripts/27_candidates_car912.py                  # Treffer und Katalogabg
 python scripts/28_followup_car912.py car912_frames.csv 9 26  # Gegenprobe mit allen Bildern
 python scripts/29_figure_car912.py                      # Uebersichtsbild
 python scripts/30_vsx_report.py                         # Perioden, Epochen, Phasenbilder
+python scripts/31_pdf_report.py                         # entdeckungen.pdf mit Bildern
 ```
 
 Skript 25 laedt je Bild die Messwerte aus dem oeffentlichen S3-Speicher und

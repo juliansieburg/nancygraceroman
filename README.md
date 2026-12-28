@@ -650,6 +650,25 @@ fest die Roman-Bahndaten vom 30. September 2026, Skript 16 ist auf Objekt
 13 dieses Laufs zugeschnitten. Ergebnisse, Einstufung und Einschraenkungen
 stehen in `ergebnisse.md`, Abschnitte 10 und 11.
 
+## Schritt 12: Zeitreihen am Kugelsternhaufen M13 (CAR-912)
+
+```bash
+# Bilderliste einmal erzeugen (MAST, ohne Anmeldung)
+python -c 'from astroquery.mast import Observations as O
+t = O.query_criteria(obs_collection="ROMAN", proposal_id="1055").to_pandas()
+t[t.obs_id.str.match(r"^r\d{19}_\d{4}_wfi\d\d_f146$")].to_csv("car912_frames.csv", index=False)'
+
+python scripts/25_extract_car912.py car912_frames.csv   # Lichtkurven, alle Detektoren
+python scripts/26_search_car912.py                      # Perioden, Senken, Ausbrueche
+python scripts/27_candidates_car912.py                  # Treffer und Katalogabgleich
+python scripts/28_followup_car912.py car912_frames.csv 9 26  # Gegenprobe mit allen Bildern
+python scripts/29_figure_car912.py                      # Uebersichtsbild
+```
+
+Skript 25 laedt je Bild die Messwerte aus dem oeffentlichen S3-Speicher und
+braucht entsprechend viel Zeit und Bandbreite. Ergebnisse und
+Einschraenkungen stehen in `ergebnisse.md`, Abschnitt 12.
+
 ## Technischer Hintergrund: Datenformat
 
 Roman liefert seine Daten im **ASDF**-Format (Advanced Scientific Data

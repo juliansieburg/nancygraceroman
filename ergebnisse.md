@@ -344,6 +344,83 @@ eingegrenzten Objekte (lokal gegen `submit.xsd` geprueft, nichts verschickt)
 und `ANLEITUNG.md`. Positionen an (125356) gegen JPL geprueft: 0,2" oder
 besser.
 
+## 12. CAR-912: Zeitreihen am Kugelsternhaufen M13 (alle 18 Detektoren)
+
+**Daten:** Programm 1055, Filter F146, zwei Bloecke von je rund 17 h
+(2. Oktober und 4./5. November 2026), 39 % der Flaeche in beiden Bloecken.
+Gesucht wurde in jedem zweiten Bild (361 bzw. 366 je Detektor, Abstand
+2,9 Minuten). Skripte `25` bis `29`.
+
+**Umfang:** 273.939 Lichtkurven, davon 244.859 ohne Pixelfehler und nicht
+am Rand. Heller, gesaettigter Sterne fehlen darin.
+
+**Ergebnis:** 83 auffaellige Quellen, alle von Hand angesehen
+(`data/roman_car912_candidates.csv`, Spalte `klasse`):
+
+| Einordnung | Anzahl |
+|---|---|
+| Bedeckungsveraenderliche (2 davon bei Gaia bekannt) | 16 |
+| pulsierend, laut VSX bekannt (SX Phe) | 5 |
+| pulsierend, in keinem abgefragten Katalog | 2 |
+| Helligkeitsausbruch (Flare) | 1 |
+| einzelne flache Senke, Ursache offen | 1 |
+| Senke stammt vom Nachbarstern | 2 |
+| Echo eines hellen, bekannten Veraenderlichen | 21 |
+| Messfehler (Beugungsstrahl, gesaettigter Nachbar, Pixel) | 8 |
+| schwach oder unklar | 27 |
+
+![Lichtkurven](data/roman_car912_lichtkurven.png)
+
+**Beispiele** (Perioden aus der Lichtkurve, Koordinaten in Grad):
+
+| RA | Dec | was |
+|---|---|---|
+| 250.3724 | +36.4680 | Doppelstern in Beruehrung, Periode 5,6 h, in beiden Bloecken |
+| 250.4497 | +36.4364 | Bedeckungssystem, Minima 4 % und 2,5 %, Periode rund 9,4 h |
+| 250.3280 | +36.5231 | Bedeckung alle 1,66 h, 30 % tief |
+| 250.9333 | +36.8563 | pulsierend, 1,08 h, Schwankung rund +-5 % |
+| 250.6286 | +36.3949 | pulsierend, 0,96 h, rund +-1 % |
+| 250.2410 | +36.3860 | Flare, +36 %, klingt in rund 1,5 h ab |
+| 250.4007 | +36.4366 | eine flache Senke, 3,4 %, rund 4 h |
+
+"Neu" heisst hier nur: kein Eintrag innerhalb 1,5" in VSX, Gaia DR3
+(Veraenderliche, Bedeckungssysteme), ZTF und ATLAS. SIMBAD war nicht
+abrufbar. Nichts wurde irgendwo gemeldet.
+
+**Gegenprobe mit allen Bildern** (auch der nicht durchsuchten Haelfte,
+`scripts/28`): Bei 8 ausgewaehlten Quellen tritt die Aenderung in beiden
+Haelften auf, ist bei drei Blendengroessen aehnlich und sitzt auf dem
+Stern. Bei 2 weiteren kommt sie vom Nachbarn, darunter ein Stern mit
+2-%-Senken, der sonst wie ein Planetenkandidat ausgesehen haette. Die
+uebrigen 73 Quellen wurden so nicht geprueft.
+
+**Kontrolle gegen Bekanntes:**
+
+- Alle 5 vermessenen SX-Phe-Sterne aus VSX gefunden, Perioden stimmen auf
+  wenige Prozent.
+- Die hellen RR-Lyrae-Sterne von M13 sind gesaettigt. Ihre Schwankung
+  taucht im Lichthof bei Nachbarn auf (z. B. V1555 Her: Katalog 7,50 h,
+  gemessen 7,50 h). Das sind die "Echos".
+- Von 103 Katalogeintraegen mit vermessenem Stern wurden nur 9 gefunden.
+  Ein Teil ist erwartbar (AGN, lange Perioden). Mehrere Gaia-"RR Lyrae"
+  (G 18 bis 19) sind aber auch in den unbearbeiteten Messwerten flach,
+  obwohl sie stark schwanken muessten. Vermutlich Fehlklassifikationen im
+  dichten Feld, nicht abschliessend geklaert.
+
+**Planeten:** kein Kandidat, den die Daten als Planet ausweisen. Die eine
+flache Senke (3,4 %) kann auch ein kleiner Stern oder Brauner Zwerg sein;
+mit einem einzigen Ereignis ist das nicht zu trennen. Kuenstlich
+eingesetzte Durchgaenge von 1,5 h wurden so wiedergefunden:
+
+| Tiefe | Streuung <1,1 % | 1,1-1,6 % | 1,6-3 % | 3-5 % |
+|---|---|---|---|---|
+| 1 % | 17 % | 0 % | 0 % | 0 % |
+| 2 % | 87 % | 4 % | 0 % | 0 % |
+| 5 % | 100 % | 100 % | 68 % | 1 % |
+
+Erdgrosse Planeten sind damit ausser Reichweite, und ein Nullergebnis sagt
+nur etwas ueber grosse, kurzperiodische Begleiter an hellen Sternen.
+
 ## Gesamtfazit
 
 Die Pipeline ist auf allen getesteten Feldern, Detektoren und
@@ -366,3 +443,8 @@ beginnt.
 **Nachtrag (Abschnitte 10 und 11):** Die Aussagen oben betreffen die
 Variabilitaets- und Transitsuche. Bei bewegten Objekten gibt es Funde:
 bekannte Asteroiden und zahlreiche Kandidaten jenseits von Neptun.
+
+**Nachtrag (Abschnitt 12):** Auch die Aussage "ohne neue
+Sternvariabilitaet" ist ueberholt. CAR-912 liefert Bedeckungssysteme,
+pulsierende Sterne und einen Flare, die in den abgefragten Katalogen
+fehlen.

@@ -671,6 +671,24 @@ Skript 25 laedt je Bild die Messwerte aus dem oeffentlichen S3-Speicher und
 braucht entsprechend viel Zeit und Bandbreite. Ergebnisse und
 Einschraenkungen stehen in `ergebnisse.md`, Abschnitt 12.
 
+## Schritt 13: 48-Stunden-Zeitreihe in Carina (Programm 1098)
+
+```bash
+python -c 'from astroquery.mast import Observations as O
+t = O.query_criteria(obs_collection="ROMAN", proposal_id="1098").to_pandas()
+t = t[t.obs_id.str.match(r"^r\d{19}_\d{4}_wfi\d\d_f129$") & (abs(t.s_ra - 136.2) < 2)]
+t.to_csv("p1098_frames.csv", index=False)'
+
+python scripts/32_extract_p1098.py p1098_frames.csv  # Lichtkurven (Abruf ueber MAST)
+python scripts/33_search_p1098.py                     # Perioden, Senken, Ausbrueche
+python scripts/34_candidates_p1098.py                 # Treffer und Katalogabgleich
+python scripts/35_followup_p1098.py 104 43            # Gegenprobe am Bild (Nummern)
+python scripts/36_summary_p1098.py                    # Einordnung und Uebersichtsbild
+```
+
+Skript 36 braucht die Gegenprobe (35) nicht als Eingabe, die Einordnung darin
+beruht aber auf ihr. Ergebnisse: `ergebnisse.md`, Abschnitt 13.
+
 ## Technischer Hintergrund: Datenformat
 
 Roman liefert seine Daten im **ASDF**-Format (Advanced Scientific Data

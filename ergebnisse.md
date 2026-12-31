@@ -425,6 +425,65 @@ Nachtrag: Inzwischen sind alle 18 katalogfremden Quellen mit allen Bildern
 bestaetigt (nicht nur 8). Beschreibung in `entdeckungen.md`, Entwurf fuer die
 VSX-Meldung in `data/vsx/ANTRAG.md`.
 
+## 13. 48-Stunden-Zeitreihe in Carina (Programm 1098, alle 18 Detektoren)
+
+**Daten:** 254 Aufnahmen derselben Stelle (RA 136,19, Dek -70,17; je 285 s,
+F129), 18.-20.12.2026, als Parallelbeobachtung zum Koronagraphen. Median ein
+Bild alle 5 Minuten, mit Pausen bis 8 Stunden; Daten decken rund 21 der 48
+Stunden ab. Das Teleskop stand dabei fast still, deshalb ist die Messung
+deutlich genauer als bei M13 (helle Sterne streuen um 0,3 %).
+
+**Umfang:** 103.823 Lichtkurven, davon 99.027 ohne Randlage oder defekte
+Pixel. 211 Quellen ueber den Schwellen, alle einzeln angesehen; 64 davon
+mit allen Bildern neu vermessen (drei Blenden, Differenzbild).
+
+**Ergebnis der Pruefung am Bild** (`data/roman_p1098_einordnung.csv`,
+Bild `data/roman_p1098_lichtkurven.png`):
+
+| Art | Anzahl |
+|---|---|
+| Bedeckungs- oder verformte Doppelsterne (periodisch) | 19 |
+| einmalige Bedeckungen (Periode unbekannt) | 11 |
+| Pulsations- bzw. andere periodische Sterne | 8 |
+| Flares | 14 |
+| Signal stammt vom Nachbarstern | 3 |
+| Geraetefehler (einzelne Pixel) | 4 |
+| unklar | 5 |
+
+Dazu vier helle, uebersteuerte Sterne, deren Aenderung sich nur ueber ihre
+Beugungsstrahlen zeigt (eine davon ist in Gaia als veraenderlich gefuehrt;
+einer zeigt eine einzelne, etwa 10 Stunden lange Abschwaechung, einer
+P = 3,48 h, einer P = 3,93 h). Der Stern mit Gaia-Eintrag hat P = 4,53 h
+oder das Doppelte.
+
+**Bemerkenswert:** Nr. 104 (23,4 mag, F129) hat eine Periode von 2,208 h mit
+einer 40 % tiefen und etwa 16 Minuten kurzen Bedeckung, einer flachen zweiten
+genau dazwischen und leichter Aufhellung zu dieser hin. Diese Form passt zu
+einem sehr engen Paar mit heissem, kompaktem Partner (z. B. Typ HW Vir oder
+Weisser Zwerg mit Begleiter). Ohne Farbe oder Spektrum ist das nicht
+entscheidbar.
+
+**Planeten:** Kein Kandidat, der als Planet gelten kann. Die flachsten
+periodischen Einbrueche (Nr. 85: 4 %; Nr. 131: 3-5 %) sind V-foermig, was eher
+fuer streifende Sternbedeckungen spricht; ausgeschlossen ist ein grosser
+Begleiter damit nicht.
+
+**Selbsttest** (kuenstliche 1,5-h-Einbrueche, Sterne mit Streuung unter
+0,6 %): 5 % Tiefe in 60 % der Faelle gefunden, 2 % in 58 %, 1 % in 21 %. Ein
+grosser Teil der Verluste liegt an den Pausen: Nur 64 % zufaellig gesetzter
+Einbrueche fallen ueberhaupt in mindestens drei Bilder.
+
+**Neuheit: nicht geprueft.** Die VizieR-Server (VSX, ASAS-SN, Gaia-
+Veraenderlichenlisten) waren waehrend der Auswertung gestoert. Abgefragt ist
+nur der Gaia-DR3-Hauptkatalog ueber MAST: Von den 52 Quellen stehen 13 darin,
+eine (Nr. 15) ist als veraenderlich markiert. Die uebrigen sind meist zu
+schwach fuer Gaia. Keine der Quellen ist damit als "neu entdeckt" belegt.
+
+**Weitere Einschraenkungen:** Perioden aus 48 Stunden mit Luecken sind bei
+mehreren Quellen mehrdeutig (in der Tabelle vermerkt). Die Helligkeiten sind
+grobe Werte (Blendenkorrektur von F146 uebernommen). Langsame Schwankungen um
+1 % wurden nicht bewertet, weil sie vom Geraet stammen koennen.
+
 ## Gesamtfazit
 
 Die Pipeline ist auf allen getesteten Feldern, Detektoren und
@@ -452,3 +511,7 @@ bekannte Asteroiden und zahlreiche Kandidaten jenseits von Neptun.
 Sternvariabilitaet" ist ueberholt. CAR-912 liefert Bedeckungssysteme,
 pulsierende Sterne und einen Flare, die in den abgefragten Katalogen
 fehlen.
+
+**Nachtrag (Abschnitt 13):** Die 48-h-Zeitreihe in Carina ist die bisher beste
+Datenbasis: 52 auf dem Bild bestaetigte veraenderliche Quellen, keine davon ein
+belegter Planet, Neuheit noch ungeprueft.

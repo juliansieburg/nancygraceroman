@@ -473,11 +473,23 @@ Begleiter damit nicht.
 grosser Teil der Verluste liegt an den Pausen: Nur 64 % zufaellig gesetzter
 Einbrueche fallen ueberhaupt in mindestens drei Bilder.
 
-**Neuheit: nicht geprueft.** Die VizieR-Server (VSX, ASAS-SN, Gaia-
-Veraenderlichenlisten) waren waehrend der Auswertung gestoert. Abgefragt ist
-nur der Gaia-DR3-Hauptkatalog ueber MAST: Von den 52 Quellen stehen 13 darin,
-eine (Nr. 15) ist als veraenderlich markiert. Die uebrigen sind meist zu
-schwach fuer Gaia. Keine der Quellen ist damit als "neu entdeckt" belegt.
+**Katalogabgleich** (`scripts/37_catalogs_p1098.py`): VSX (384 Eintraege im
+Umkreis von 0,8 Grad) und die Veraenderlichen-Tabellen von Gaia DR3 (397).
+
+- Von den 52 bestaetigten Quellen ist eine katalogisiert: Nr. 15
+  (Bedeckungsstern, Katalogperiode 7,571 h, hier 7,575 h).
+- Die uebrigen 51 stehen in keinem der beiden Kataloge. Ebenso die
+  Nachbarsterne zu Nr. 55 und Nr. 63.
+- Alle fuenf uebrigen hellen bzw. Nachbar-Quellen sind bekannt, die Perioden
+  stimmen: Nachbar von Nr. 16 (5,914 h), heller Stern auf WFI18 (9,10 h), WFI01
+  (7,86 h), WFI04 (VSX: EW, 7,01 h) und WFI02 (VSX: Rotationsveraenderlicher,
+  2,86 Tage).
+- Gegenrichtung: Von den katalogisierten Veraenderlichen mit vermessenem Stern
+  haette nur Nr. 15 in 48 Stunden auffallen muessen; er wurde gefunden.
+
+"Nicht im Katalog" heisst nicht sicher neu: SIMBAD (nicht erreichbar) und die
+Fachliteratur sind nicht geprueft. Dass so schwache Sterne (bis 23 mag)
+fehlen, ist zu erwarten.
 
 **Weitere Einschraenkungen:** Perioden aus 48 Stunden mit Luecken sind bei
 mehreren Quellen mehrdeutig (in der Tabelle vermerkt). Die Helligkeiten sind
@@ -514,4 +526,5 @@ fehlen.
 
 **Nachtrag (Abschnitt 13):** Die 48-h-Zeitreihe in Carina ist die bisher beste
 Datenbasis: 52 auf dem Bild bestaetigte veraenderliche Quellen, keine davon ein
-belegter Planet, Neuheit noch ungeprueft.
+belegter Planet, 51 davon weder in VSX noch bei Gaia als veraenderlich
+gefuehrt.

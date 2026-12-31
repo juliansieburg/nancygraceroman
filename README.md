@@ -684,6 +684,7 @@ python scripts/33_search_p1098.py                     # Perioden, Senken, Ausbru
 python scripts/34_candidates_p1098.py                 # Treffer und Katalogabgleich
 python scripts/35_followup_p1098.py 104 43            # Gegenprobe am Bild (Nummern)
 python scripts/36_summary_p1098.py                    # Einordnung und Uebersichtsbild
+python scripts/37_catalogs_p1098.py                   # Abgleich mit VSX und Gaia DR3
 ```
 
 Skript 36 braucht die Gegenprobe (35) nicht als Eingabe, die Einordnung darin
